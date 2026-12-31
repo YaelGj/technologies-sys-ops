@@ -1,0 +1,8 @@
+# Les réglages de suivi-lots, rangés hors de l'image.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: suivi-lots
+  namespace: logistique
+data:
+  BASE: TODO(TP2.7-a)

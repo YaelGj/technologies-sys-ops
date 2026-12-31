@@ -1,0 +1,47 @@
+# TP4 : à déplacer vers .github/workflows/ (git mv). Chaque push sur main construit l'image, la publie, la déploie et vérifie qu'elle répond.
+name: deploiement
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          username: TODO(TP4.2-a)
+          password: TODO(TP4.2-b)
+      - uses: docker/build-push-action@v7
+        with:
+          context: TODO(TP4.2-c)
+          file: TODO(TP4.2-d)
+          push: TODO(TP4.2-e)
+          tags: TODO(TP4.2-f)
+
+  deploiement:
+    needs: image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Fourni : un cluster k3d neuf dans le runner, qui disparaît à la fin du job.
+      - name: Créer le cluster
+        run: |
+          curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | TAG=v5.9.0 bash
+          k3d cluster create lots -p "8081:80@loadbalancer" --wait
+          until curl -s -o /dev/null localhost:8081; do sleep 3; done   # Traefik répond
+      # Fourni : les manifestes corrigés des TP2 et TP3.
+      - name: Appliquer les manifestes
+        run: |
+          kubectl apply -f TP4/k8s/namespace.yaml
+          kubectl apply -f TP4/k8s/
+      - name: Déployer l'image du commit
+        run: |
+          # TODO(TP4.3-a) : kubectl set image, avec l'image du commit (conteneur suivi-lots, Namespace logistique)
+          # TODO(TP4.3-b) : kubectl rollout status, avec --timeout=180s
+      - name: Test après déploiement
+        uses: ./actions/test-deploiement
+        with:
+          TODO(TP4.4-a): http://172.17.0.1:8081/health   # adresse du runner vue depuis le conteneur de l'action

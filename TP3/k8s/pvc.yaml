@@ -1,0 +1,13 @@
+# Une demande de stockage ; la classe de stockage crée le volume quand un Pod le monte.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: suivi-lots-donnees
+  namespace: logistique
+spec:
+  storageClassName: TODO(TP3.4-c)
+  accessModes:
+    - TODO(TP3.4-d)
+  resources:
+    requests:
+      storage: TODO(TP3.4-e)

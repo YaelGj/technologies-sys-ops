@@ -1,0 +1,30 @@
+# Kubernetes garde toujours 2 copies de suivi-lots en service.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: suivi-lots
+  namespace: logistique
+spec:
+  replicas: TODO(TP2.3-a)
+  selector:
+    matchLabels:
+      app: suivi-lots
+  template:
+    metadata:
+      labels:
+        app: TODO(TP2.3-c)              # le même label que le selector
+    spec:
+      containers:
+        - name: suivi-lots
+          image: TODO(TP2.3-b)
+          ports:
+            - containerPort: TODO(TP2.3-d)
+          # TODO(TP2.7-b) : envFrom, à l'étape 7 seulement. Lire le ConfigMap suivi-lots.
+          livenessProbe:             # sinon Kubernetes redémarre le conteneur
+            httpGet:
+              path: TODO(TP2.3-e)
+              port: TODO(TP2.3-d)
+          readinessProbe:            # sinon le Service ne lui envoie rien
+            httpGet:
+              path: TODO(TP2.3-e)
+              port: TODO(TP2.3-d)

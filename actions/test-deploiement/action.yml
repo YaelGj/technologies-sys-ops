@@ -1,0 +1,14 @@
+name: test-deploiement
+description: Vérifie que l'application répond
+inputs:
+  TODO(TP4.4-a):
+    description: adresse à tester
+    required: true
+outputs:
+  TODO(TP4.4-b):
+    description: code HTTP reçu
+runs:
+  using: TODO(TP4.4-c)
+  image: TODO(TP4.4-d)
+  args:
+    - TODO(TP4.4-e)

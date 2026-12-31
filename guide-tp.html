@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide des TP</title>
+<style>
+/* Charte v4, mêmes couleurs que kit/supports-pdf/charte.css */
+:root {
+  --encre: #2B2B2B; --fond: #FAF9F6; --marine: #1E2A44; --panneau: #F0EEE6;
+  --ardoise: #4A6A84; --rouille: #AD4F0E; --orange: #D97F35; --gris: #5C6168; --trait: #DDD9CE;
+  --creme: #FBEDE3; --bord-champ: #8C8878;
+  --titre: Cambria, Georgia, serif;
+  --marge: clamp(16px, 3vw, 32px); --bloc: clamp(16px, 2vw, 24px); --rayon: 10px;
+  --ombre: 0 1px 2px #1e2a4414, 0 4px 14px #1e2a440d;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.55 Calibri, "Segoe UI", system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3 { font-family: var(--titre); color: var(--marine); line-height: 1.2; text-wrap: balance; }
+p { margin: 0 0 12px; }
+a { color: var(--ardoise); font-weight: 600; text-underline-offset: 3px; }
+a:hover { color: var(--rouille); }
+button, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+:focus-visible { outline: 3px solid var(--ardoise); outline-offset: 2px; }
+code { font: .9em Consolas, "Cascadia Mono", monospace; background: var(--panneau); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+.haut { background: var(--marine); color: #fff; border-top: 4px solid var(--orange); padding: 16px max(var(--marge), (100% - 1500px) / 2 + var(--marge)) 0; }
+.haut :focus-visible { outline-color: #fff; outline-offset: -4px; }
+.haut-ligne { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
+.haut strong { font: 700 clamp(18px, 2.2vw, 22px)/1.25 var(--titre); }
+#dossier { background: none; border: 1px solid #ffffff80; color: #fff; border-radius: 6px; padding: 7px 14px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dossier:hover { background: #ffffff1f; }
+#dossier.ouvert { border-color: #ffffff40; }
+/* une seule ligne d'onglets, qui défile si l'écran est étroit */
+#onglets-tp, #onglets-doc { position: relative; display: flex; overflow-x: auto; scrollbar-width: thin; }
+#onglets-tp { gap: 4px; margin-top: 16px; scrollbar-color: #ffffff59 transparent; }
+#onglets-tp button, #onglets-doc button { flex: none; min-height: 44px; white-space: nowrap; }
+#onglets-tp button { background: #ffffff14; color: #fff; border: 0; border-radius: 8px 8px 0 0; padding: 8px 18px; }
+#onglets-tp button:hover { background: #ffffff33; }
+#onglets-tp button[aria-current=true] { background: var(--fond); color: var(--marine); font-weight: 700; }
+#onglets-tp [aria-current=true]:focus-visible { outline-color: var(--ardoise); }
+
+main { max-width: 1500px; margin: 0 auto; padding: var(--marge) var(--marge) 56px; }
+#alerte { background: var(--creme); border: 1px solid var(--rouille); border-radius: var(--rayon); padding: 12px 16px; margin-bottom: 20px; }
+#accueil { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; background: #fff; border: 1px solid var(--orange); border-radius: var(--rayon); box-shadow: var(--ombre); padding: var(--bloc); margin-bottom: 28px; }
+#accueil > :first-child { flex: 1 1 min(100%, 480px); }
+#accueil h2 { margin: 0 0 6px; font-size: 21px; }
+#accueil p { margin: 0; max-width: 85ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.principal, .discret { border-radius: 6px; font-weight: 600; max-width: 100%; }
+.principal { background: var(--marine); color: #fff; border: 1px solid var(--marine); padding: 10px 20px; min-height: 44px; }
+.principal:hover { background: var(--ardoise); border-color: var(--ardoise); }
+.principal:disabled { background: var(--gris); border-color: var(--gris); cursor: default; }
+.discret { background: none; border: 1px solid var(--ardoise); color: var(--ardoise); padding: 6px 14px; min-height: 38px; }
+.discret:hover { background: var(--ardoise); color: #fff; }
+
+.intro { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-start; margin-bottom: 28px; }
+.intro > div { flex: 1 1 min(100%, 400px); }
+.intro h1 { font-size: clamp(25px, 3.4vw, 34px); margin: 0 0 8px; }
+.intro p { max-width: 75ch; }
+.intro p:last-child { margin-bottom: 0; }
+.duree { color: var(--gris); font-size: 15px; }
+.avant { background: var(--panneau); border-radius: var(--rayon); padding: 14px 18px; }
+.avant + .avant { margin-top: 12px; }
+.avant b { display: block; margin-bottom: 4px; color: var(--marine); }
+.avant ul { margin: 0; padding-left: 20px; }
+.avant li + li { margin-top: 4px; }
+
+.atelier { display: grid; grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .atelier { grid-template-columns: minmax(0, 1fr); } }
+/* les consignes restent à l'écran pendant que l'élève descend dans ses réponses */
+@media (min-width: 1001px) { .colonne { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; scrollbar-width: thin; padding: 8px 6px 8px 0; } }
+#avancement { font-weight: 600; color: var(--marine); }
+.barre { height: 8px; border-radius: 4px; background: var(--trait); overflow: hidden; margin: 6px 0 16px; }
+.barre div { height: 100%; width: 0; border-radius: 4px; background: var(--orange); transition: width .3s; }
+#etapes h3 { margin: 24px 0 10px; font-size: 18px; }
+.etape { background: #fff; border: 1px solid var(--trait); border-radius: var(--rayon); margin-bottom: 10px; }
+.etape.courante { border-color: var(--orange); box-shadow: var(--ombre); }
+.etape > button { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 52px; text-align: left; background: none; border: 0; border-radius: var(--rayon); padding: 10px 16px; }
+.etape > button:hover { background: var(--fond); }
+.etape > button b { flex: 1; min-width: 0; font: 700 17px/1.25 var(--titre); color: var(--marine); }
+.etape > button::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 3px 0; border: solid var(--gris); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.etape > button[aria-expanded=true]::after { margin-top: 4px; transform: rotate(-135deg); }
+.puce { flex: none; min-width: 52px; text-align: center; background: var(--creme); color: var(--rouille); border-radius: 6px; padding: 2px 7px; font-size: 14.5px; font-weight: 700; }
+.faite .puce { background: var(--ardoise); color: #fff; }
+.corps { padding: 4px 16px 16px; }
+.corps ol { margin: 0 0 14px; padding-left: 22px; }
+.corps li { margin-bottom: 8px; padding-left: 2px; }
+.corps li::marker { color: var(--rouille); font-weight: 700; }
+.corps details, .voir { border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+.corps details { background: var(--panneau); }
+.voir { background: var(--creme); }
+.voir b { color: var(--rouille); display: block; }
+summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: 6px; }
+.fait { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 600; border-top: 1px solid var(--trait); padding-top: 10px; cursor: pointer; }
+.fait input { width: 22px; height: 22px; margin: 0; accent-color: var(--marine); cursor: pointer; }
+
+.papier, .bloc { background: #fff; border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: var(--ombre); }
+.papier { overflow: hidden; }
+#onglets-doc { background: var(--panneau); border-bottom: 1px solid var(--trait); }
+#onglets-doc button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 16px; line-height: 1.25; text-align: left; }
+#onglets-doc button:hover { background: #ffffff99; }
+#onglets-doc button[aria-current=true] { background: #fff; border-color: var(--orange); font-weight: 700; }
+#onglets-doc :focus-visible { outline-offset: -3px; }
+#onglets-doc small { display: block; color: var(--gris); font-size: 13px; font-weight: 400; }
+.doc { padding: var(--bloc); container-type: inline-size; }
+.doc > :first-child { margin-top: 0; }
+.doc h1 { font-size: 25px; margin: 0 0 12px; }
+.doc h2 { font-size: 20px; border-bottom: 1px solid var(--trait); padding-bottom: 6px; margin: 28px 0 12px; }
+.doc p, .doc li { max-width: 85ch; }
+.defile { overflow-x: auto; scrollbar-width: thin; margin-bottom: 16px; }
+.doc table { border-collapse: collapse; width: 100%; }
+.doc th { background: var(--marine); color: #fff; text-align: left; vertical-align: bottom; padding: 9px 10px; font-size: 14.5px; line-height: 1.3; }
+.doc th code { color: var(--encre); }
+.doc td { border-bottom: 1px solid var(--trait); padding: 8px 10px; vertical-align: top; min-width: 90px; overflow-wrap: normal; }
+.doc pre { background: var(--panneau); border-radius: 8px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: 14.5px/1.55 Consolas, "Cascadia Mono", monospace; }
+.champ { width: 100%; border: 1px solid var(--bord-champ); border-radius: 6px; background: #fff; padding: 7px 10px; resize: none; field-sizing: content; min-height: 40px; display: block; }
+.champ:hover:enabled { border-color: var(--ardoise); }
+.champ:focus-visible { outline-offset: 0; }
+td .champ { min-width: 80px; }
+.phrase { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0 0 12px; }
+.phrase .champ { flex: 1 1 220px; }
+.champ.active { border-color: var(--orange); background: #FFF9F3; }
+.champ:disabled { background: var(--panneau); border-style: dashed; cursor: not-allowed; }
+/* document étroit : chaque ligne du tableau devient une fiche, le nom de la colonne au-dessus de la valeur */
+@container (max-width: 560px) {
+  .doc thead { display: none; }
+  .doc table, .doc tbody, .doc tr, .doc td { display: block; }
+  .doc tr { border: 1px solid var(--trait); border-radius: 8px; padding: 6px 12px; margin-bottom: 10px; }
+  .doc td { border: 0; padding: 5px 0; overflow-wrap: anywhere; }
+  .doc td:not([data-titre=""])::before { content: attr(data-titre); display: block; color: var(--gris); font-size: 14px; font-weight: 600; }
+}
+.pied-doc { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; border-top: 1px solid var(--trait); padding: 12px var(--bloc); background: var(--fond); color: var(--gris); }
+.pied-doc .etat { flex: 1 1 220px; }
+
+.bloc { padding: var(--bloc); margin-top: 20px; }
+.bloc h2 { margin: 0 0 8px; font-size: 21px; }
+.bloc > :last-child { margin-bottom: 0; }
+.bloc p, .bloc li { max-width: 85ch; }
+.bloc ol { padding-left: 22px; }
+.bloc li { margin-bottom: 6px; }
+.bloc ul:not(.points) { padding-left: 20px; margin-top: 6px; }
+.bloc pre { background: var(--marine); color: #fff; border-radius: 8px; padding: 14px 16px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: 14.5px/1.6 Consolas, "Cascadia Mono", monospace; }
+.bloc .principal { margin-bottom: 14px; }
+.points { list-style: none; margin: 10px 0; padding: 0; }
+.points li { background: var(--panneau); border-radius: 6px; padding: 6px 12px; margin-bottom: 6px; }
+.points .revoir { background: var(--creme); }
+.revoir b, .drapeau { color: var(--rouille); }
+.drapeau { font-weight: 700; font-size: 15px; white-space: nowrap; }
+.ok b { color: var(--ardoise); }
+footer { text-align: center; color: var(--gris); padding: 0 var(--marge) 28px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="haut">
+  <div class="haut-ligne"><strong id="titre-module"></strong><button id="dossier">Ouvrir mon dossier</button></div>
+  <nav id="onglets-tp" aria-label="Choisir un TP"></nav>
+</header>
+<main>
+  <div id="alerte" role="alert" hidden></div>
+  <section id="accueil">
+    <div><h2>Ouvrez d'abord le dossier de votre dépôt</h2>
+    <p id="accueil-texte">Choisissez le dossier que vous avez cloné sur votre PC. Le navigateur vous demande l'autorisation de le modifier : acceptez. Vos réponses s'enregistrent alors directement dans vos fichiers.</p></div>
+    <div class="actions"><button class="principal" id="ouvrir">Choisir le dossier</button>
+    <button class="discret" id="autre" hidden>Choisir un autre dossier</button></div>
+  </section>
+  <div class="intro" id="intro"></div>
+  <div class="atelier">
+    <section class="colonne" aria-label="Étapes du TP"><div id="avancement"></div><div class="barre"><div id="barre"></div></div><div id="etapes"></div></section>
+    <div>
+      <section class="papier" aria-label="Documents du TP">
+        <nav id="onglets-doc" aria-label="Choisir un document"></nav>
+        <div class="doc" id="doc"></div>
+        <div class="pied-doc" id="pied-doc"><span class="etat" id="etat" role="status"></span><button class="discret" id="vider">Laisser vides les champs restants</button></div>
+      </section>
+      <section class="bloc" id="verifier" hidden>
+        <h2>Vérifier le TP</h2>
+        <p id="ou-verifier">Dans le terminal PowerShell, à la racine du dépôt, avec <code>.venv</code> activé, lancez la vérification. Elle dit « OK » ou l'étape à revoir.</p>
+        <pre id="commande-verif"></pre>
+        <button class="principal" data-copier="commande-verif">Copier la commande</button>
+        <div id="resultat" role="status"></div>
+      </section>
+      <section class="bloc" id="rendre">
+        <h2>Rendre le TP</h2>
+        <p id="controler"></p>
+        <div id="par-github" hidden>
+          <p>Tant que vos fichiers ne sont pas sur GitHub, <strong>rien n'est rendu</strong>.</p>
+          <ol><li>Sur la page GitHub de votre dépôt, ouvrez le dossier <code id="dossier-tp"></code>, puis cliquez sur « Add file », « Upload files ».</li>
+          <li>Faites glisser ces fichiers depuis votre dossier :<ul id="a-envoyer"></ul></li>
+          <li>Cliquez sur « Commit changes ». Les fichiers de même nom sont remplacés.</li></ol>
+        </div>
+        <p id="par-git">Tant que vous n'avez pas envoyé vos fichiers sur GitHub, <strong>rien n'est rendu</strong>. <span id="ou-taper">Ouvrez un terminal dans le dossier de votre dépôt et tapez ces commandes.</span></p>
+        <p id="manque"></p>
+        <pre id="commandes"></pre>
+        <button class="principal" data-copier="commandes">Copier les commandes</button>
+        <p id="relire">Allez ensuite sur la page GitHub de votre dépôt et vérifiez que vos réponses s'y trouvent.</p>
+        <p>Pas encore donné le lien de votre dépôt public ? Faites-le maintenant avec <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwUEf-WUC0jZeu_ZUeIJf6G3VKmNRUmF8S1NQZdPnoPDcTdA/viewform" target="_blank" rel="noopener">le formulaire de rendu</a>.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>Yaël Grosjean — yael.grosjean@protonmail.com</footer>
+<script>
+const D = {"module": "TechnologiesSysOps", "titre": "Technologies SysOps", "travail": "codespace", "verifier": null, "tps": [{"id": "TP1", "titre": "Une image versionnée", "duree": 95, "debrief": true, "cas": "Léo a lancé une image latest construite sur son poste. Vous construisez l'image de suivi-lots proprement, vous la publiez avec un numéro de version et vous la lancez avec Podman.", "controler": "deux tags 1.0.0 et 1.1.0 sur Docker Hub, deux démarrages dans podman logs, le scan retrouvé après la mise à jour.", "avant": [], "etapes": [{"id": "TP1.1", "titre": "Préparer son poste", "bonus": false, "consigne": ["Créez votre dépôt public et envoyez son lien avec le formulaire de rendu, dont l'adresse est dans le README. Ouvrez ensuite son codespace.", "Créez un compte Docker Hub gratuit si vous n'en avez pas, puis un jeton d'accès personnel dans les paramètres du compte.", "Connectez-vous avec `docker login -u \u003cvotre-compte>` : le jeton remplace le mot de passe."], "indice": "La slide « Publier une image sur Docker Hub » montre la connexion.", "voir": "Login Succeeded", "commit": "TP1"}, {"id": "TP1.2", "titre": "Construire l'image en deux étages", "bonus": false, "consigne": ["Prédisez : laquelle des deux images sera la plus légère ?", "Complétez les TODO de TP1/Dockerfile : le nom du premier étage, la copie de l'environnement depuis cet étage, le propriétaire du dossier /data, l'utilisateur lots.", "Construisez une image avec TP1/Dockerfile.un-etage (un seul étage, qui garde les outils de construction) : `docker build -t suivi-lots:un-etage -f TP1/Dockerfile.un-etage TP1`.", "Construisez une image avec votre Dockerfile : `docker build -t suivi-lots:deux-etages TP1`.", "Comparez les tailles avec `docker images`, puis lancez `docker run --rm suivi-lots:deux-etages id`."], "indice": "L'image de base du second étage est déjà écrite : `AS` nomme un étage, `COPY --from` le cite.", "voir": "deux lignes dans docker images, la vôtre plus petite. id affiche l'utilisateur lots, uid=1000(lots)", "commit": "TP1"}, {"id": "TP1.3", "titre": "Taguer et publier sur Docker Hub", "bonus": false, "consigne": ["Donnez à l'image deux-etages le nom complet `\u003cvotre-compte>/suivi-lots:1.0.0` avec `docker tag`.", "Publiez-la avec `docker push`."], "indice": "La slide « Publier une image sur Docker Hub » donne le nom complet d'une image.", "voir": "le tag 1.0.0 sur la page Docker Hub du dépôt suivi-lots", "commit": "TP1"}, {"id": "TP1.4", "titre": "Lancer avec Podman et le faire relancer", "bonus": false, "consigne": ["Prédisez : faut-il reconstruire l'image pour Podman ? Le conteneur reste-t-il arrêté après `kill 1` ?", "Lancez l'image publiée avec Podman, par son nom complet, sur le port 8080 : `podman run -d --name lots -p 8080:8080 docker.io/\u003cvotre-compte>/suivi-lots:1.0.0`. Vérifiez avec `podman ps` et `curl localhost:8080/health`.", "Supprimez ce conteneur (`podman rm -f lots`), puis relancez-le avec `sudo podman`, avec `--restart unless-stopped` et un volume `-v lots-donnees:/data`. Dans le codespace, Podman sans sudo ne relance pas un conteneur arrêté : pour cette étape, tout passe par `sudo podman`. Ce sudo est une contrainte du codespace (sans systemd) : le temps de cette étape, le conteneur tourne en root sur l'hôte, hors du mode rootless.", "Envoyez un scan avec la commande `curl` donnée dans TP1/rendu.md.", "Arrêtez l'application de l'intérieur : `sudo podman exec lots sh -c \"kill 1\"`. Puis lancez `sudo podman ps` et `sudo podman logs lots`."], "indice": "La slide « Exploiter et mettre à jour un conteneur » donne les options --restart et -v.", "voir": "podman ps montre le conteneur Up depuis quelques secondes, et podman logs montre deux démarrages de l'application", "commit": "TP1"}, {"id": "TP1.5", "titre": "Mettre à jour vers une nouvelle version", "bonus": false, "consigne": ["Prédisez : le scan de l'étape précédente est-il encore là après la mise à jour ?", "Dans TP1/app/main.py, changez `VERSION = \"1.0.0\"` en `VERSION = \"1.1.0\"`.", "Reconstruisez l'image, taguez-la `\u003cvotre-compte>/suivi-lots:1.1.0` et publiez-la.", "Remplacez le conteneur en gardant le même volume `lots-donnees`."], "indice": "La slide « Exploiter et mettre à jour un conteneur » donne l'ordre des commandes.", "voir": "curl localhost:8080/health renvoie la version 1.1.0. curl localhost:8080/scans renvoie encore le scan de l'étape précédente. Les deux tags existent sur Docker Hub", "commit": "TP1"}, {"id": "TP1.B1", "titre": "La couche la plus lourde", "bonus": true, "consigne": ["Avec `docker history`, trouvez la couche la plus lourde de chaque image et expliquez l'écart."], "indice": "", "voir": "", "commit": "TP1"}, {"id": "TP1.B2", "titre": "Le tag et le digest", "bonus": true, "consigne": ["Lancez l'image par son digest plutôt que par son tag. Retaguez 1.0.0 sur l'image 1.1.0 et constatez ce que désigne chacun."], "indice": "", "voir": "", "commit": "TP1"}, {"id": "TP1.B3", "titre": "Root dans le conteneur", "bonus": true, "consigne": ["Sans sudo (Podman en mode rootless), lancez `podman unshare cat /proc/self/uid_map` et trouvez à quel utilisateur de l'hôte correspond root dans le conteneur."], "indice": "", "voir": "", "commit": "TP1"}], "rendus": [{"chemin": "TP1/Dockerfile", "texte": "# Étage 1 : installe les dépendances avec tous les outils de construction.\nFROM python:3.12 AS TODO\u0028TP1.2-a)\nWORKDIR /app\nCOPY requirements.txt .\nRUN python -m venv /venv && /venv/bin/pip install -r requirements.txt\n\n# Étage 2 : image légère, sans les outils de construction.\nFROM python:3.12-slim\nCOPY --from=TODO\u0028TP1.2-b) /venv /venv\nCOPY app/ /app/app/\nWORKDIR /app\n# /data reçoit la base des scans : l'utilisateur de l'application doit pouvoir y écrire.\nRUN useradd --create-home lots && mkdir /data && chown TODO\u0028TP1.2-c) /data\n# Le processus ne doit pas tourner en root.\nUSER TODO\u0028TP1.2-d)\nEXPOSE 8080\nCMD [\"/venv/bin/uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]\n", "lisible": true, "code": true}, {"chemin": "TP1/rendu.md", "texte": "# TP1 — Une image versionnée\n\nRemplacez chaque TODO par ce que vous avez obtenu. Gardez les titres tels quels. Le TP n'est pas noté : comparez ensuite avec la solution du README.\n\n## Préparer son poste\n\nLa ligne affichée par `docker login` (déjà remplie, faites pareil pour la suite) : `Login Succeeded`\n\n## Construire l'image en deux étages\n\n| image | taille |\n|---|---|\n| suivi-lots:un-etage | TODO\u0028TP1.2-e) |\n| suivi-lots:deux-etages | TODO\u0028TP1.2-f) |\n\nSortie de `docker run --rm suivi-lots:deux-etages id` : TODO\u0028TP1.2-g)\n\n## Taguer et publier sur Docker Hub\n\nNom complet de l'image publiée, avec son tag : TODO\u0028TP1.3-a)\n\n## Lancer avec Podman et le faire relancer\n\nCommande pour envoyer un scan :\n\n```\ncurl -X POST localhost:8080/scans -H 'Content-Type: application/json' -d '{\"lot\":\"LOT-0412\",\"lieu\":\"Le Havre\"}'\n```\n\nSortie de `sudo podman ps`, après le `kill 1` : TODO\u0028TP1.4-a)\n\nLes lignes de `sudo podman logs lots` qui montrent les deux démarrages : TODO\u0028TP1.4-b)\n\n## Mettre à jour vers une nouvelle version\n\nSortie de `curl localhost:8080/health` : TODO\u0028TP1.5-a)\n\nSortie de `curl localhost:8080/scans` : TODO\u0028TP1.5-b)\n\nLes deux tags vus sur Docker Hub : TODO\u0028TP1.5-c)\n\n## Bonus\n\n- TP1.B1 : TODO\u0028TP1.B1)\n- TP1.B2 : TODO\u0028TP1.B2)\n- TP1.B3 : TODO\u0028TP1.B3)\n", "lisible": true, "code": false}], "controle": null, "vidable": false, "donnees": [{"chemin": "TP1/requirements.txt", "texte": "fastapi==0.167.0\nuvicorn==0.56.0\n", "lisible": true, "code": false}, {"chemin": "TP1/Dockerfile.un-etage", "texte": "# Un seul étage : l'image garde tous les outils de construction (comparaison de l'étape 2).\nFROM python:3.12\nRUN useradd --create-home lots && mkdir /data && chown lots /data\nWORKDIR /app\nCOPY requirements.txt .\nRUN python -m venv /venv && /venv/bin/pip install -r requirements.txt\nCOPY app/ /app/app/\nUSER lots\nEXPOSE 8080\nCMD [\"/venv/bin/uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]\n", "lisible": true, "code": false}]}, {"id": "TP2", "titre": "L'application sur un cluster", "duree": 125, "debrief": true, "cas": "Karim veut que l'application se relance seule. Vous déployez votre image suivi-lots:1.1.0 sur un cluster Kubernetes, dans le Namespace logistique.", "controler": "2 Pods Running, deux lignes d'historique notées à l'étape 6, et la base /data/entrepot.db dans le journal.", "avant": [], "etapes": [{"id": "TP2.1", "titre": "Créer le cluster", "bonus": false, "consigne": ["Créez un cluster : `k3d cluster create lots`.", "Regardez les nœuds : `kubectl get nodes`."], "indice": "Un cluster k3d tourne dans des conteneurs Docker : `docker ps` les montre.", "voir": "un nœud au statut Ready", "commit": "TP2"}, {"id": "TP2.2", "titre": "Créer le Namespace", "bonus": false, "consigne": ["Complétez le TODO de TP2/k8s/namespace.yaml : le nom du Namespace est logistique.", "Appliquez-le avec `kubectl apply -f TP2/k8s/namespace.yaml`, puis lancez `kubectl get namespaces`."], "indice": "La slide « Créer un Namespace » montre un manifeste.", "voir": "logistique dans la liste des Namespaces", "commit": "TP2"}, {"id": "TP2.3", "titre": "Écrire le Deployment", "bonus": false, "consigne": ["Complétez les TODO de TP2/k8s/deployment.yaml : 2 répliques, votre image `\u003cvotre-compte>/suivi-lots:1.1.0`, le label du Pod, le port 8080, les deux sondes sur /health. Laissez le TODO envFrom : il sert à l'étape 7. Pas d'image publiée ? Prenez l'image de secours donnée dans TP2/rendu.md.", "Appliquez-le avec `kubectl apply -f TP2/k8s/deployment.yaml`.", "Suivez les Pods : `kubectl get pods -n logistique`."], "indice": "Le label du modèle de Pod égale le selector : relisez la slide « Écrire un Deployment ».", "voir": "2 Pods Running, tous deux prêts (1/1)", "commit": "TP2"}, {"id": "TP2.4", "titre": "Exposer par un Service", "bonus": false, "consigne": ["Complétez les TODO de TP2/k8s/service.yaml, puis appliquez-le.", "Dans un terminal : `kubectl port-forward service/suivi-lots 8080:8080 -n logistique`. Le port 8080 est déjà pris ? Supprimez le conteneur du TP1 : `sudo podman rm -f lots`.", "Dans un second terminal : `curl localhost:8080/health`."], "indice": "La slide « Le Service et ses ports » dit lequel écrire où.", "voir": "la réponse de l'application, avec la version 1.1.0", "commit": "TP2"}, {"id": "TP2.5", "titre": "Supprimer un Pod", "bonus": false, "consigne": ["Prédisez : combien de Pods verrez-vous après la suppression de l'un des deux ?", "Supprimez un des deux Pods : `kubectl delete pod \u003cnom du Pod> -n logistique`.", "Regardez les Pods avec `kubectl get pods -n logistique`, puis lisez le journal du nouveau Pod avec `kubectl logs \u003cnom du nouveau Pod> -n logistique`."], "indice": "La slide « Les commandes de diagnostic » donne la commande des journaux.", "voir": "2 Pods, dont un tout jeune (colonne AGE) ; dans son journal, le démarrage de l'application", "commit": "TP2"}, {"id": "TP2.6", "titre": "Mettre à jour puis revenir en arrière", "bonus": false, "consigne": ["Prédisez : les anciens Pods s'arrêtent-ils ?", "Dans TP2/k8s/deployment.yaml, passez l'image à `1.9.9`, un tag qui n'existe pas, puis appliquez.", "Observez avec `kubectl get pods -n logistique`. Trouvez la cause de l'erreur avec `kubectl describe pod \u003cle Pod en erreur> -n logistique` et `kubectl get events -n logistique`.", "Revenez en arrière : `kubectl rollout undo deployment/suivi-lots -n logistique`, puis `kubectl rollout history deployment/suivi-lots -n logistique`.", "Remettez `1.1.0` dans deployment.yaml, pour que le fichier dise ce qui tourne."], "indice": "Les slides « Mettre à jour et revenir en arrière » et « Mettre à jour et revenir en arrière » montrent les commandes.", "voir": "un Pod en ImagePullBackOff et les deux anciens toujours Running. Dans les événements, le tag 1.9.9 introuvable. Après undo, rollout history affiche deux lignes", "commit": "TP2"}, {"id": "TP2.7", "titre": "Régler l'application par un ConfigMap", "bonus": false, "consigne": ["Au démarrage, suivi-lots lit la variable d'environnement `BASE` : le chemin de sa base. Complétez TP2/k8s/configmap.yaml pour lui donner `/data/entrepot.db`, puis appliquez-le avec `kubectl apply -f TP2/k8s/configmap.yaml`.", "Dans TP2/k8s/deployment.yaml, écrivez `envFrom` à la place du TODO, avec le ConfigMap suivi-lots, puis appliquez.", "Attendez les nouveaux Pods : `kubectl rollout status deployment/suivi-lots -n logistique`.", "Lisez le journal : `kubectl logs deployment/suivi-lots -n logistique`."], "indice": "La slide « ConfigMap et Secret » montre les deux fichiers.", "voir": "dans le journal, base /data/entrepot.db à la place de /data/scans.db, avec la même image 1.1.0", "commit": "TP2"}, {"id": "TP2.B1", "titre": "Limiter la mémoire", "bonus": true, "consigne": ["Limitez chaque conteneur à 128 Mi de mémoire avec `resources.limits`, et retrouvez la limite dans `kubectl describe`."], "indice": "", "voir": "", "commit": "TP2"}, {"id": "TP2.B2", "titre": "Qui gagne, kubectl ou le fichier ?", "bonus": true, "consigne": ["Passez à 4 répliques avec `kubectl scale`, puis remettez 2 dans le manifeste et appliquez. Qui a gagné ?"], "indice": "", "voir": "", "commit": "TP2"}, {"id": "TP2.B3", "titre": "Dire pourquoi une révision existe", "bonus": true, "consigne": ["Ajoutez l'annotation `kubernetes.io/change-cause` pour que l'historique dise pourquoi chaque révision existe."], "indice": "", "voir": "", "commit": "TP2"}, {"id": "TP2.B4", "titre": "Lire un Secret", "bonus": true, "consigne": ["Créez un Secret avec `kubectl create secret generic essai --from-literal=JETON=abc123 -n logistique`. Affichez-le avec `kubectl get secret essai -n logistique -o yaml`, puis décodez la valeur de JETON avec `base64 -d`. Qui peut la lire ?"], "indice": "", "voir": "", "commit": "TP2"}], "rendus": [{"chemin": "TP2/k8s/namespace.yaml", "texte": "# Un espace à part pour les objets du département Logistique.\napiVersion: v1\nkind: Namespace\nmetadata:\n  name: TODO\u0028TP2.2-a)\n", "lisible": true, "code": true}, {"chemin": "TP2/k8s/deployment.yaml", "texte": "# Kubernetes garde toujours 2 copies de suivi-lots en service.\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: suivi-lots\n  namespace: logistique\nspec:\n  replicas: TODO\u0028TP2.3-a)\n  selector:\n    matchLabels:\n      app: suivi-lots\n  template:\n    metadata:\n      labels:\n        app: TODO\u0028TP2.3-c)              # le même label que le selector\n    spec:\n      containers:\n        - name: suivi-lots\n          image: TODO\u0028TP2.3-b)\n          ports:\n            - containerPort: TODO\u0028TP2.3-d)\n          # TODO\u0028TP2.7-b) : envFrom, à l'étape 7 seulement. Lire le ConfigMap suivi-lots.\n          livenessProbe:             # sinon Kubernetes redémarre le conteneur\n            httpGet:\n              path: TODO\u0028TP2.3-e)\n              port: TODO\u0028TP2.3-d)\n          readinessProbe:            # sinon le Service ne lui envoie rien\n            httpGet:\n              path: TODO\u0028TP2.3-e)\n              port: TODO\u0028TP2.3-d)\n", "lisible": true, "code": true}, {"chemin": "TP2/k8s/service.yaml", "texte": "# Une adresse stable devant les Pods qui portent le label app: suivi-lots.\napiVersion: v1\nkind: Service\nmetadata:\n  name: suivi-lots\n  namespace: logistique\nspec:\n  selector:\n    app: TODO\u0028TP2.4-a)\n  ports:\n    - port: TODO\u0028TP2.4-b)\n      targetPort: TODO\u0028TP2.4-c)\n", "lisible": true, "code": true}, {"chemin": "TP2/k8s/configmap.yaml", "texte": "# Les réglages de suivi-lots, rangés hors de l'image.\napiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: suivi-lots\n  namespace: logistique\ndata:\n  BASE: TODO\u0028TP2.7-a)\n", "lisible": true, "code": true}, {"chemin": "TP2/rendu.md", "texte": "# TP2 — L'application sur un cluster\n\nRemplacez chaque TODO par ce que vous avez obtenu. Gardez les titres tels quels. Le TP n'est pas noté : comparez ensuite avec la solution du README.\n\nImage de secours, pour qui n'a pas terminé le TP1 : `yaeltechexperts/suivi-lots:1.1.0` (à écrire à la place de votre image dans le Deployment).\n\n## Créer le cluster\n\nSortie de `kubectl get nodes` : `k3d-lots-server-0   Ready` (déjà rempli : le nom du nœud et son statut)\n\n## Créer le Namespace\n\nRien à noter : le résultat est dans `TP2/k8s/namespace.yaml`.\n\n## Écrire le Deployment\n\nRien à noter : le résultat est dans `TP2/k8s/deployment.yaml`.\n\n## Exposer par un Service\n\nSortie de `kubectl get all -n logistique` : TODO\u0028TP2.4-d)\n\n## Supprimer un Pod\n\nSortie de `kubectl get pods -n logistique` après la suppression : TODO\u0028TP2.5-a)\n\nLes premières lignes de `kubectl logs` du nouveau Pod : TODO\u0028TP2.5-b)\n\n## Mettre à jour puis revenir en arrière\n\nLa cause de l'ImagePullBackOff, recopiée des événements : TODO\u0028TP2.6-a)\n\nSortie de `kubectl rollout history deployment/suivi-lots -n logistique` : TODO\u0028TP2.6-b)\n\n## Régler l'application par un ConfigMap\n\nLa ligne de `kubectl logs` qui donne la base : TODO\u0028TP2.7-c)\n\n## Bonus\n\n- TP2.B1 : TODO\u0028TP2.B1)\n- TP2.B2 : TODO\u0028TP2.B2)\n- TP2.B3 : TODO\u0028TP2.B3)\n- TP2.B4 : TODO\u0028TP2.B4)\n", "lisible": true, "code": false}], "controle": null, "vidable": false, "donnees": []}, {"id": "TP3", "titre": "Ingress et volume", "duree": 103, "debrief": true, "cas": "Les scanners de Karim doivent joindre l'application par une adresse stable, et les scans doivent survivre à un redémarrage.", "controler": "3 scans toujours présents après la suppression du Pod, avec le volume.", "avant": [], "etapes": [{"id": "TP3.1", "titre": "Recréer le cluster avec un port d'entrée", "bonus": false, "consigne": ["Supprimez d'abord le cluster du TP2 : `k3d cluster delete lots`.", "Créez le nouveau cluster avec la commande de TP3/rendu.md : elle ouvre le port 8081 du codespace vers Traefik.", "Appliquez le Namespace, le Deployment et le Service fournis, fichier par fichier. Le Deployment fourni utilise l'image de secours en 1.1.0 indiquée dans TP3/rendu.md."], "indice": "Un `apply` sur tout le dossier échouerait : ingress.yaml et pvc.yaml ont encore des TODO.", "voir": "1 Pod Running", "commit": "TP3"}, {"id": "TP3.2", "titre": "Exposer par un Ingress", "bonus": false, "consigne": ["Complétez les TODO de TP3/k8s/ingress.yaml : les chemins /health et /scans, le nom du Service et son port.", "Appliquez-le, puis lancez `curl localhost:8081/health`."], "indice": "Le port est celui du Service, pas celui du conteneur : relisez la slide « Un manifeste Ingress ».", "voir": "curl localhost:8081/health répond, sans port-forward", "commit": "TP3"}, {"id": "TP3.3", "titre": "Constater la perte des scans", "bonus": false, "consigne": ["Envoyez 3 scans avec la commande de TP3/rendu.md, en changeant le numéro de lot à chaque fois.", "Prédisez : combien de scans restera-t-il après la suppression du Pod ?", "Supprimez le Pod : `kubectl delete pod -n logistique -l app=suivi-lots`. Attendez le nouveau Pod, puis lancez `curl localhost:8081/scans`."], "indice": "La slide « Le Pod arome est supprimé » explique pourquoi.", "voir": "curl localhost:8081/scans renvoie une liste vide : []", "commit": "TP3"}, {"id": "TP3.4", "titre": "Réclamer un volume", "bonus": false, "consigne": ["Complétez les TODO de TP3/k8s/pvc.yaml : la classe de stockage, le mode d'accès, la taille. Appliquez-le, puis lancez `kubectl get pvc -n logistique`.", "Dans TP3/k8s/deployment.yaml, ajoutez `volumes` et `volumeMounts` pour monter le volume sur /data, puis appliquez-le.", "Attendez la fin du déploiement : `kubectl rollout status deployment/suivi-lots -n logistique`. Relancez `kubectl get pvc -n logistique`."], "indice": "Les slides « Écrire le PVC et monter le volume » et « Écrire le PVC et monter le volume » montrent les blocs.", "voir": "Pending avant l'apply du Deployment (c'est normal), puis Bound", "commit": "TP3"}, {"id": "TP3.5", "titre": "Vérifier que les scans survivent", "bonus": false, "consigne": ["Envoyez 3 scans, puis supprimez le Pod.", "Prédisez à nouveau : combien de scans restera-t-il ?", "Attendez le nouveau Pod, puis lancez `curl localhost:8081/scans`."], "indice": "La slide « Demander un volume avec un PVC » dit où vivent les données.", "voir": "les 3 scans sont toujours là", "commit": "TP3"}, {"id": "TP3.B1", "titre": "Une route de plus", "bonus": true, "consigne": ["Ajoutez une règle à l'Ingress qui envoie /version vers le même Service."], "indice": "", "voir": "", "commit": "TP3"}, {"id": "TP3.B2", "titre": "Où sont les données", "bonus": true, "consigne": ["Trouvez où `local-path` range les données sur le nœud avec `kubectl describe pv`."], "indice": "", "voir": "", "commit": "TP3"}, {"id": "TP3.B3", "titre": "Supprimer le Deployment, puis le PVC", "bonus": true, "consigne": ["Supprimez le Deployment et recréez-le : les scans sont-ils là ? Et après `kubectl delete pvc` ?"], "indice": "", "voir": "", "commit": "TP3"}], "rendus": [{"chemin": "TP3/k8s/ingress.yaml", "texte": "# Traefik envoie ces chemins au Service qui porte l'application.\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: suivi-lots\n  namespace: logistique\nspec:\n  rules:\n    - http:\n        paths:\n          - path: TODO\u0028TP3.2-a)\n            pathType: Prefix\n            backend:\n              service:\n                name: TODO\u0028TP3.2-b)       # nom du Service\n                port:\n                  number: TODO\u0028TP3.2-c)         # champ port du Service\n          - path: TODO\u0028TP3.2-d)\n            pathType: Prefix\n            backend:\n              service:\n                name: TODO\u0028TP3.2-b)\n                port:\n                  number: TODO\u0028TP3.2-c)\n", "lisible": true, "code": true}, {"chemin": "TP3/k8s/pvc.yaml", "texte": "# Une demande de stockage ; la classe de stockage crée le volume quand un Pod le monte.\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: suivi-lots-donnees\n  namespace: logistique\nspec:\n  storageClassName: TODO\u0028TP3.4-c)\n  accessModes:\n    - TODO\u0028TP3.4-d)\n  resources:\n    requests:\n      storage: TODO\u0028TP3.4-e)\n", "lisible": true, "code": true}, {"chemin": "TP3/k8s/deployment.yaml", "texte": "# Une seule copie : SQLite n'accepte pas deux Pods qui écrivent dans le même fichier.\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: suivi-lots\n  namespace: logistique\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: suivi-lots\n  template:\n    metadata:\n      labels:\n        app: suivi-lots\n    spec:\n      # TODO\u0028TP3.4-a) : volumes. Un volume nommé donnees, qui utilise la demande suivi-lots-donnees.\n      containers:\n        - name: suivi-lots\n          image: yaeltechexperts/suivi-lots:1.1.0   # image de secours, voir TP3/rendu.md\n          ports:\n            - containerPort: 8080\n          # TODO\u0028TP3.4-b) : volumeMounts. Monter le volume donnees sur /data.\n          livenessProbe:\n            httpGet:\n              path: /health\n              port: 8080\n          readinessProbe:\n            httpGet:\n              path: /health\n              port: 8080\n", "lisible": true, "code": true}, {"chemin": "TP3/rendu.md", "texte": "# TP3 — Ingress et volume\n\nRemplacez chaque TODO par ce que vous avez obtenu. Gardez les titres tels quels. Le TP n'est pas noté : comparez ensuite avec la solution du README.\n\nImage de secours, pour qui n'a pas terminé le TP1 : `yaeltechexperts/suivi-lots:1.1.0` (à écrire à la place de votre image dans le Deployment).\n\nCommande qui crée le cluster, avec le port d'entrée 8081 :\n\n```\nk3d cluster create lots -p \"8081:80@loadbalancer\"\n```\n\nCommande pour envoyer un scan (changez le numéro de lot à chaque fois) :\n\n```\ncurl -X POST localhost:8081/scans -H 'Content-Type: application/json' -d '{\"lot\":\"LOT-0412\",\"lieu\":\"Le Havre\"}'\n```\n\n## Recréer le cluster avec un port d'entrée\n\nRien à noter.\n\n## Exposer par un Ingress\n\nRéponse de `curl localhost:8081/health` : TODO\u0028TP3.2-e)\n\n## Constater la perte des scans\n\nRéponse de `curl localhost:8081/scans` après la suppression du Pod : TODO\u0028TP3.3-a)\n\n## Réclamer un volume\n\nSortie de `kubectl get pvc -n logistique`, une fois le Deployment appliqué : TODO\u0028TP3.4-f)\n\n## Vérifier que les scans survivent\n\nRéponse de `curl localhost:8081/scans` avant la suppression du Pod : TODO\u0028TP3.5-a)\n\nRéponse de `curl localhost:8081/scans` après la suppression du Pod : TODO\u0028TP3.5-b)\n\n## Bonus\n\n- TP3.B1 : TODO\u0028TP3.B1)\n- TP3.B2 : TODO\u0028TP3.B2)\n- TP3.B3 : TODO\u0028TP3.B3)\n", "lisible": true, "code": false}], "controle": null, "vidable": false, "donnees": [{"chemin": "TP3/k8s/namespace.yaml", "texte": "# Un espace à part pour les objets du département Logistique.\napiVersion: v1\nkind: Namespace\nmetadata:\n  name: logistique\n", "lisible": true, "code": false}, {"chemin": "TP3/k8s/service.yaml", "texte": "# Une adresse stable devant les Pods qui portent le label app: suivi-lots.\napiVersion: v1\nkind: Service\nmetadata:\n  name: suivi-lots\n  namespace: logistique\nspec:\n  selector:\n    app: suivi-lots\n  ports:\n    - port: 8080\n      targetPort: 8080\n", "lisible": true, "code": false}]}, {"id": "TP4", "titre": "Le pipeline", "duree": 130, "debrief": true, "cas": "Thomas interdit tout déploiement depuis un poste. Chaque push sur main doit construire l'image, la publier, la déployer et vérifier qu'elle répond.", "controler": "les deux jobs verts avec /health, le job deploiement rouge avec /absent.", "avant": [], "etapes": [{"id": "TP4.1", "titre": "Ranger le jeton dans un secret", "bonus": false, "consigne": ["Dans votre dépôt GitHub, créez deux secrets d'Actions : `DOCKERHUB_USERNAME` (votre compte Docker Hub) et `DOCKERHUB_TOKEN` (un jeton d'accès personnel, créé sur Docker Hub pour ce dépôt)."], "indice": "La slide « Ranger le jeton Docker Hub dans un secret » donne le chemin du menu.", "voir": "les deux noms dans la liste des secrets, sans leur valeur", "commit": "TP4"}, {"id": "TP4.2", "titre": "Construire et publier dans le workflow", "bonus": false, "consigne": ["Déplacez le squelette : `mkdir -p .github/workflows`, puis `git mv TP4/deploiement.yml .github/workflows/deploiement.yml`.", "Complétez les TODO du job `image` : la connexion avec les deux secrets, la construction depuis le dossier TP1 (`context` et `file`), le tag `${{ github.sha }}`, la publication.", "Faites un commit et poussez."], "indice": "La slide « Construire et publier dans le workflow » montre ces lignes.", "voir": "le job image vert et un tag de 40 caractères sur Docker Hub (le job deploiement échoue encore : c'est normal)", "commit": "TP4"}, {"id": "TP4.3", "titre": "Déployer sur un cluster", "bonus": false, "consigne": ["Dans le job `deploiement`, la création du cluster k3d et l'`apply` des manifestes de TP4/k8s/ sont fournis. Ce cluster disparaît à la fin du job : chaque exécution déploie sur un cluster neuf, ce qui prend quelques minutes.", "Complétez l'étape « Déployer l'image du commit » : `kubectl set image` avec le tag du commit, puis `kubectl rollout status`.", "Faites un commit et poussez."], "indice": "La slide « Déployer l'image du commit sur le cluster » montre les deux commandes.", "voir": "successfully rolled out dans le journal du job", "commit": "TP4"}, {"id": "TP4.4", "titre": "Écrire l'action de test après déploiement", "bonus": false, "consigne": ["Prédisez : que devient le pipeline si /health ne répond pas ?", "Complétez les TODO de actions/test-deploiement/action.yml (entrée `url`, sortie `statut`, `runs`), de son Dockerfile et de entrypoint.sh.", "Le TP2.4 a supprimé le conteneur de l'application ? Relancez-le : `sudo podman run -d --name lots -p 8080:8080 docker.io/\u003cvotre-compte>/suivi-lots:1.1.0`, puis `sudo podman ps`.", "Testez l'action dans le codespace, sans pousser, contre l'application du TP1 lancée par Podman : les commandes `docker build` puis `docker run` sont données dans TP4/rendu.md.", "Dans le workflow, complétez l'étape « Test après déploiement » qui appelle l'action après le déploiement. L'URL à tester est donnée dans le squelette."], "indice": "Les slides « Une action Docker personnalisée » et « Le Dockerfile et le script de l'action » montrent les trois fichiers.", "voir": "le code 200 affiché par le script, dans le codespace puis dans le journal du job", "commit": "TP4"}, {"id": "TP4.5", "titre": "Obtenir une exécution verte", "bonus": false, "consigne": ["Faites un commit, poussez, puis ouvrez l'onglet Actions de votre dépôt."], "indice": "Une exécution prend quelques minutes : le cluster est créé à chaque fois.", "voir": "les deux jobs verts", "commit": "TP4"}, {"id": "TP4.6", "titre": "Vérifier que l'action détecte une panne", "bonus": false, "consigne": ["Prédisez : de quelle couleur sera le pipeline ?", "Dans le workflow, remplacez /health par /absent dans l'URL de l'action, puis poussez.", "Remettez /health et poussez à nouveau."], "indice": "Le script de l'action sort en erreur quand la réponse n'est pas un succès.", "voir": "le job deploiement rouge, en échec à l'étape de l'action. Puis les deux jobs de nouveau verts", "commit": "TP4"}, {"id": "TP4.B1", "titre": "Un tag de version lisible", "bonus": true, "consigne": ["Ajoutez un second tag de version lisible (`1.2.0`) quand le commit porte un tag Git."], "indice": "", "voir": "", "commit": "TP4"}, {"id": "TP4.B2", "titre": "Un message d'erreur clair", "bonus": true, "consigne": ["Faites échouer l'action avec un message clair quand le statut n'est pas 200."], "indice": "", "voir": "", "commit": "TP4"}], "rendus": [{"chemin": "TP4/deploiement.yml", "texte": "# TP4 : à déplacer vers .github/workflows/ (git mv). Chaque push sur main construit l'image, la publie, la déploie et vérifie qu'elle répond.\nname: deploiement\non:\n  push:\n    branches: [main]\npermissions:\n  contents: read\njobs:\n  image:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - uses: docker/login-action@v4\n        with:\n          username: TODO\u0028TP4.2-a)\n          password: TODO\u0028TP4.2-b)\n      - uses: docker/build-push-action@v7\n        with:\n          context: TODO\u0028TP4.2-c)\n          file: TODO\u0028TP4.2-d)\n          push: TODO\u0028TP4.2-e)\n          tags: TODO\u0028TP4.2-f)\n\n  deploiement:\n    needs: image\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      # Fourni : un cluster k3d neuf dans le runner, qui disparaît à la fin du job.\n      - name: Créer le cluster\n        run: |\n          curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | TAG=v5.9.0 bash\n          k3d cluster create lots -p \"8081:80@loadbalancer\" --wait\n          until curl -s -o /dev/null localhost:8081; do sleep 3; done   # Traefik répond\n      # Fourni : les manifestes corrigés des TP2 et TP3.\n      - name: Appliquer les manifestes\n        run: |\n          kubectl apply -f TP4/k8s/namespace.yaml\n          kubectl apply -f TP4/k8s/\n      - name: Déployer l'image du commit\n        run: |\n          # TODO\u0028TP4.3-a) : kubectl set image, avec l'image du commit (conteneur suivi-lots, Namespace logistique)\n          # TODO\u0028TP4.3-b) : kubectl rollout status, avec --timeout=180s\n      - name: Test après déploiement\n        uses: ./actions/test-deploiement\n        with:\n          TODO\u0028TP4.4-a): http://172.17.0.1:8081/health   # adresse du runner vue depuis le conteneur de l'action\n", "lisible": true, "code": true}, {"chemin": "actions/test-deploiement/action.yml", "texte": "name: test-deploiement\ndescription: Vérifie que l'application répond\ninputs:\n  TODO\u0028TP4.4-a):\n    description: adresse à tester\n    required: true\noutputs:\n  TODO\u0028TP4.4-b):\n    description: code HTTP reçu\nruns:\n  using: TODO\u0028TP4.4-c)\n  image: TODO\u0028TP4.4-d)\n  args:\n    - TODO\u0028TP4.4-e)\n", "lisible": true, "code": true}, {"chemin": "actions/test-deploiement/Dockerfile", "texte": "FROM TODO\u0028TP4.4-f)\nRUN apk add --no-cache TODO\u0028TP4.4-g)\nCOPY entrypoint.sh /entrypoint.sh\nRUN chmod +x /entrypoint.sh\nENTRYPOINT TODO\u0028TP4.4-h)\n", "lisible": true, "code": true}, {"chemin": "actions/test-deploiement/entrypoint.sh", "texte": "#!/bin/sh\n# Appelle l'URL reçue. L'option de curl qui échoue sur une réponse 404 ou 500 est à écrire.\nstatut=$(curl --silent --output /dev/null --write-out '%{http_code}' TODO\u0028TP4.4-i) \"$1\")\nresultat=$?\necho \"Code HTTP reçu : $statut\"\necho \"statut=$statut\" >> \"$GITHUB_OUTPUT\"\nexit $resultat\n", "lisible": true, "code": true}, {"chemin": "TP4/rendu.md", "texte": "# TP4 — Le pipeline\n\nRemplacez chaque TODO par ce que vous avez obtenu. Gardez les titres tels quels. Le TP n'est pas noté : comparez ensuite avec la solution du README.\n\nPour tester l'action dans le codespace, sans pousser, il faut l'application du TP1 lancée par Podman sur le port 8080. Si elle ne tourne plus, relancez-la :\n\n```\nsudo podman run -d --name lots -p 8080:8080 docker.io/\u003cvotre-compte>/suivi-lots:1.1.0\nsudo podman ps\n```\n\nPuis :\n\n```\ndocker build -t test-deploiement actions/test-deploiement\ndocker run --rm --network host -e GITHUB_OUTPUT=/dev/stdout test-deploiement http://localhost:8080/health\n```\n\n## Ranger le jeton dans un secret\n\nRien à noter.\n\n## Construire et publier dans le workflow\n\nLe tag de l'image publiée, vu sur Docker Hub : TODO\u0028TP4.2-g)\n\n## Déployer sur un cluster\n\nLa ligne du journal du job qui annonce la fin du déploiement : TODO\u0028TP4.3-c)\n\n## Écrire l'action de test après déploiement\n\nSortie de la commande `docker run` ci-dessus : TODO\u0028TP4.4-k)\n\n## Obtenir une exécution verte\n\nLien de l'exécution verte : TODO\u0028TP4.5-a)\n\n## Vérifier que l'action détecte une panne\n\nLien de l'exécution rouge : TODO\u0028TP4.6-a)\n\nLa ligne du journal qui donne la cause : TODO\u0028TP4.6-b)\n\n## Bonus\n\n- TP4.B1 : TODO\u0028TP4.B1)\n- TP4.B2 : TODO\u0028TP4.B2)\n", "lisible": true, "code": false}], "controle": null, "vidable": false, "donnees": []}]};
+
+/* --- début fonctions pures (testées par test_guide_tp.py) --- */
+const TODO = /TODO\(([^)]*)\)/;
+const JETON = /TODO\([^)]*\)/g;
+const type = chemin => chemin.split(".").pop().toLowerCase();
+
+const separateur = texte => { const t = texte.split("\n", 1)[0]; return t.split(";").length > t.split(",").length ? ";" : ","; };
+function lireCsv(texte, sep = separateur(texte)) {
+  const lignes = []; let ligne = [], c = "", cite = false;
+  for (let i = 0; i < texte.length; i++) {
+    const x = texte[i];
+    if (cite) { if (x !== '"') c += x; else if (texte[i + 1] === '"') { c += '"'; i++; } else cite = false; }
+    else if (x === '"') cite = true;
+    else if (x === sep) { ligne.push(c); c = ""; }
+    else if (x === "\n") { ligne.push(c); lignes.push(ligne); ligne = []; c = ""; }
+    else c += x;
+  }
+  if (c || ligne.length) { ligne.push(c); lignes.push(ligne); }
+  return lignes;
+}
+const ecrireCsv = (lignes, sep) => lignes.map(l => l.map(c => /["\n]/.test(c) || c.includes(sep) ? '"' + c.replaceAll('"', '""') + '"' : c).join(sep) + "\n").join("");
+
+// « | » casserait un tableau Markdown, « " » un fichier JSON.
+const coder = (v, ligne, t) => t === "json" ? JSON.stringify(v).slice(1, -1) : ligne.startsWith("|") ? v.replaceAll("|", "\\|") : v;
+function decoder(v, ligne, t) {
+  if (t === "json") { try { return JSON.parse('"' + v + '"'); } catch { return v; } }
+  return ligne.startsWith("|") ? v.replaceAll("\\|", "|") : v;
+}
+// Un même identifiant peut servir à plusieurs champs d'un fichier : le deuxième devient « id#2 » dans la page, jamais sur le disque.
+// Une case vide d'un tableau devient aussi un champ, « vide-n ». Un CSV sans trou ni case vide se complète en ajoutant des lignes, « plus-n ».
+const LIGNES_EN_PLUS = 12;
+const caseVide = id => /^(vide|plus)-\d+$/.test(id);
+function numeroter(texte, t) {
+  const vus = {}; let n = 0;
+  texte = texte.replace(/TODO\(([^)]*)\)/g, (j, id) => (vus[id] = (vus[id] || 0) + 1) > 1 ? `TODO\u0028${id}#${vus[id]})` : j);
+  if (t === "md") return texte.split("\n").map((l, i, tout) => l.startsWith("|") && !/^\|\s*:?-/.test(tout[i + 1] || "") ? l.replace(/\|  (?=\|)/g, () => `| TODO\u0028vide-${++n}) `) : l).join("\n");
+  if (t !== "csv" || !texte) return texte;
+  const trous = idsDe(texte).length, lignes = lireCsv(texte).map(l => l.map(c => c === "" ? `TODO\u0028vide-${++n})` : c));
+  if (!trous && !n) for (let k = 0; k < LIGNES_EN_PLUS; k++) lignes.push(lignes[0].map(() => `TODO\u0028plus-${++n})`));
+  return ecrireCsv(lignes, separateur(texte));
+}
+// Un champ seul sur sa ligne, entre deux lignes vides ou dans un bloc de code, accepte plusieurs lignes.
+const bord = l => !(l || "").trim() || l.startsWith("```");
+// Deux champs qui se suivent restent sur une ligne chacun : sinon, à la relecture, rien ne dit où finit le premier.
+const seul = l => /^TODO\([^)]*\)$/.test(l || "");
+const voisin = (lignes, i, pas) => { do i += pas; while (i in lignes && !lignes[i].trim()); return lignes[i]; };
+const isole = (lignes, i) => seul(lignes[i]) && bord(lignes[i - 1]) && bord(lignes[i + 1]) && !seul(voisin(lignes, i, 1)) && !seul(voisin(lignes, i, -1));
+const idsDe = modele => [...modele.matchAll(/TODO\(([^)]*)\)/g)].map(m => m[1]);
+
+const enPlus = (l, valeurs) => l.every(c => /^TODO\(plus-\d+\)$/.test(c) && valeurs[TODO.exec(c)[1]] == null);
+// Une valeur null est un champ jamais rempli : son TODO\u0028id) reste dans le fichier, une case vide reste vide.
+function composer(modele, valeurs, t) {
+  const mettre = (texte, code) => texte.replace(JETON, j => { const id = TODO.exec(j)[1], v = valeurs[id]; return v == null ? caseVide(id) ? "" : j.replace(/#\d+\)$/, ")") : code(v); });
+  if (t === "csv") {
+    const lignes = lireCsv(modele);
+    while (lignes.length && enPlus(lignes.at(-1), valeurs)) lignes.pop();   // une ligne sautée au milieu reste : les réponses gardent leur place
+    return ecrireCsv(lignes.map(l => l.map(c => mettre(c, v => v))), separateur(modele));
+  }
+  return modele.split("\n").map(l => mettre(l, v => coder(v, l, t))).join("\n");
+}
+
+// Relit les valeurs dans le fichier de l'élève. Rend null si le fichier ne suit plus le modèle : la page n'y touche alors pas.
+function extraire(modele, texte, t) {
+  texte = texte.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
+  const valeurs = {}, litteral = p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const noter = (id, v) => { valeurs[id] = /^TODO\([^)]*\)$/.test(v) || !v && caseVide(id) ? null : v; };
+  if (t === "csv") {
+    const a = lireCsv(modele), b = lireCsv(texte, separateur(modele));
+    while (b.length < a.length && enPlus(a[b.length], {})) b.push(a[b.length].map(() => ""));
+    const pareil = a.length === b.length && a.every((l, i) => l.length === b[i].length && l.every((c, j) => {
+      const m = new RegExp("^" + c.split(JETON).map(litteral).join("([\\s\\S]*?)") + "$").exec(b[i][j]);
+      if (m) idsDe(c).forEach((id, k) => noter(id, m[k + 1]));
+      return !!m;
+    }));
+    return pareil ? valeurs : null;
+  }
+  const lignes = modele.trimEnd().split("\n"), champs = [];
+  const motif = lignes.map((l, i) => {
+    idsDe(l).forEach(id => champs.push([id, l]));
+    if (isole(lignes, i)) return "([\\s\\S]*?)";
+    // Espaces de fin de ligne facultatifs : beaucoup d'éditeurs les retirent.
+    const parts = l.trimEnd().split(JETON).map(litteral);
+    if (parts.length > 1 && !parts.at(-1)) parts[parts.length - 2] = parts.at(-2).replace(/ $/, " ?");
+    return parts.join("([^\\n]*?)") + "[ \\t]*";
+  }).join("\n");
+  const m = new RegExp("^" + motif + "\\s*$").exec(texte);
+  if (!m) return null;
+  champs.forEach(([id, l], k) => { noter(id, m[k + 1]); if (valeurs[id] !== null) valeurs[id] = decoder(valeurs[id], l, t); });
+  return valeurs;
+}
+
+// controle.txt, écrit par verifier.ps1 : « OK ; TP4.3 ; texte » ou « À REVOIR ; TP4.3 ; texte ».
+function lireControle(texte) {
+  const lignes = texte.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim());
+  return { titre: lignes[0] || "", points: lignes.map(l => /^(OK|À REVOIR) ; (\S+) ; (.*)$/.exec(l)).filter(Boolean).map(m => ({ ok: m[1] === "OK", etape: m[2], texte: m[3] })) };
+}
+
+// Document utile à une étape : celui qui porte ses champs, sinon le script qui porte ses TODO, sinon le premier fichier nommé dans la consigne.
+const pourEtape = (id, etape) => id === etape || id.startsWith(etape + "-");
+function documentDe(e, docs) {
+  return docs.find(f => Object.keys(f.valeurs || {}).some(id => pourEtape(id, e.id)))
+    || docs.find(f => f.valeurs && (f.texte || "").includes(`TODO\u0028${e.id}-`))
+    || docs.find(f => e.consigne.join(" ").includes(f.chemin.split("/").pop()));
+}
+/* --- fin fonctions pures --- */
+
+const $ = id => document.getElementById(id);
+const echapper = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const enLigne = s => echapper(s).replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|\s)\*([^*\s][^*]*)\*(?=\s|$)/g, "$1<em>$2</em>");
+const CLE = "guide-tp/" + D.module;
+let memoire = { faites: {} };
+try { memoire = JSON.parse(localStorage.getItem(CLE)) || memoire; } catch {}
+const retenir = () => { try { localStorage.setItem(CLE, JSON.stringify(memoire)); } catch {} };
+
+let dossier = null, tp = D.tps.find(t => t.id === memoire.tp) || D.tps[0], etape = null, doc = null;
+const parChemin = {};   // un fichier complété dans plusieurs TP n'a qu'un état
+for (const t of D.tps) t.rendus = t.rendus.map(f => parChemin[f.chemin] ??= f);
+const rendus = Object.values(parChemin), git = D.travail === "git";
+for (const f of rendus) {
+  f.modele = f.code ? f.texte || "" : numeroter(f.texte || "", type(f.chemin));
+  f.valeurs = f.code ? {} : Object.fromEntries(idsDe(f.modele).map(id => [id, null]));
+  f.sales = new Set(); f.probleme = ""; f.file = Promise.resolve();
+}
+const facultatif = id => /\.B\d/.test(id);
+const trousDuCode = f => (f.contenu ?? f.texte ?? "").split("\n").filter(l => !/^\s*#/.test(l) && l.includes("TODO\u0028")).length;
+// Les cases vides ne sont pas toutes à remplir : elles comptent seulement si le fichier n'a aucun TODO et que rien n'y est saisi.
+const vides = f => {
+  if (f.code) return git && f.lisible ? trousDuCode(f) : 0;
+  const ids = Object.keys(f.valeurs), trous = ids.filter(id => !caseVide(id));
+  if (!trous.length) return ids.length && ids.every(id => f.valeurs[id] === null) ? 1 : 0;
+  return trous.filter(id => f.valeurs[id] === null && !facultatif(id)).length;
+};
+
+/* ---------- fichiers ---------- */
+async function poignee(chemin) {
+  const parties = chemin.split("/"); const nom = parties.pop(); let d = dossier;
+  for (const p of parties) d = await d.getDirectoryHandle(p);
+  return d.getFileHandle(nom);
+}
+const lireDisque = async f => (await (await poignee(f.chemin)).getFile()).text();
+
+async function charger(f) {
+  let texte;
+  try { texte = await lireDisque(f); }
+  catch (e) { f.contenu = null; f.probleme = e.name === "NotFoundError" ? "Ce fichier n'est pas encore dans votre dossier." : "Lecture impossible : " + e.message; return null; }
+  f.contenu = texte.replaceAll("\r\n", "\n");
+  if (f.texte === null || !Object.keys(f.valeurs).length) { f.probleme = ""; return null; }
+  const lues = extraire(f.modele, texte, type(f.chemin));
+  if (!lues) {
+    f.probleme = "Vous avez changé la structure de ce fichier à la main. La page n'y touche plus : continuez dans votre éditeur.";
+    return null;
+  }
+  f.probleme = "";
+  for (const id in lues) if (!f.sales.has(id)) f.valeurs[id] = lues[id];   // une saisie en cours passe avant le disque
+  return texte;
+}
+
+async function chargerControle(t) {
+  try { t.resultat = lireControle(await lireDisque({ chemin: t.controle })); } catch { t.resultat = null; }
+}
+
+// Le fichier est relu juste avant l'écriture : une modification faite ailleurs n'est jamais écrasée.
+function enregistrer(f) {
+  return f.file = f.file.then(async () => {
+    if (!dossier || !f.sales.size) return;
+    const texte = await charger(f);
+    if (texte === null) return;
+    const envoi = Object.fromEntries([...f.sales].map(id => [id, f.valeurs[id]]));
+    let sortie = composer(f.modele, f.valeurs, type(f.chemin));
+    if (texte.includes("\r\n")) sortie = sortie.replaceAll("\n", "\r\n");
+    const flux = await (await poignee(f.chemin)).createWritable();
+    await flux.write(sortie); await flux.close();
+    for (const id in envoi) if (f.valeurs[id] === envoi[id]) f.sales.delete(id);
+    f.enregistre = true;
+  }).catch(e => { f.probleme = "Enregistrement impossible : " + e.message + " Vos dernières réponses ne sont pas dans le fichier."; })
+    .then(() => { rafraichir(); });
+}
+
+// Le dossier choisi est retenu par le navigateur : à la prochaine ouverture de la page, un clic suffit.
+const magasin = (mode, action) => new Promise((ok, ko) => {
+  const r = indexedDB.open("guide-tp", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("dossiers");
+  r.onerror = () => ko(r.error);
+  r.onsuccess = () => {
+    try { const q = action(r.result.transaction("dossiers", mode).objectStore("dossiers")); q.onsuccess = () => ok(q.result); q.onerror = () => ko(q.error); }
+    catch (e) { ko(e); }
+  };
+});
+async function proposerRetenu() {
+  let retenu;
+  try { retenu = await magasin("readonly", m => m.get(D.module)); } catch {}
+  if (!retenu || dossier) return;
+  if (await retenu.queryPermission({ mode: "readwrite" }) === "granted") return ouvrir(retenu);
+  $("ouvrir").textContent = `Rouvrir le dossier « ${retenu.name} »`;
+  $("ouvrir").onclick = () => ouvrir(retenu);
+  $("autre").hidden = false;
+}
+
+async function ouvrir(retenu) {
+  alerter("");
+  let choisi;
+  try {
+    choisi = retenu || await showDirectoryPicker({ mode: "readwrite" });
+    if (retenu && await retenu.requestPermission({ mode: "readwrite" }) !== "granted") { alerter("Le navigateur n'a pas l'autorisation de modifier ce dossier. Recommencez et acceptez."); return; }
+  }
+  catch (e) { if (e.name !== "AbortError") alerter("Le dossier n'a pas pu être ouvert : " + e.message); return; }
+  await Promise.all(rendus.map(f => f.file));
+  if (rendus.some(f => f.sales.size) && !confirm("Des réponses ne sont pas encore enregistrées. Changer de dossier quand même ?")) return;
+  const ancien = dossier; dossier = choisi;
+  try { await poignee(D.tps[0].rendus[0].chemin); }
+  catch { dossier = ancien; alerter(`Le dossier « ${choisi.name} » n'est pas votre dépôt : il ne contient pas ${D.tps[0].rendus[0].chemin}. Choisissez le dossier qui contient ${D.tps[0].id}.`); return; }
+  magasin("readwrite", m => m.put(dossier, D.module)).catch(() => {});   // pas retenu : l'élève le choisira de nouveau
+  let clone = false;
+  try { await dossier.getDirectoryHandle(".git"); clone = true; } catch {}
+  if (git && !clone) alerter("Ce dossier ne semble pas être un dépôt cloné. Vos réponses s'enregistrent, mais vous ne pourrez pas les envoyer sur GitHub depuis ce dossier.");
+  for (const f of rendus) {
+    f.sales.clear(); f.enregistre = false;
+    for (const id in f.valeurs) f.valeurs[id] = null;
+    await charger(f);
+  }
+  if (D.verifier?.machine) await Promise.all(D.tps.map(chargerControle));
+  afficherTp();
+}
+function alerter(texte) { $("alerte").textContent = texte; $("alerte").hidden = !texte; }
+
+/* ---------- affichage des documents ---------- */
+function champ(id, titre, multi) {
+  // Un TODO qui ne vient pas du modèle (fichier produit par l'élève) reste du texte.
+  if (!Object.hasOwn(doc.valeurs || {}, id)) return `<span>${echapper(`TODO\u0028${id})`)}</span>`;
+  const chiffre = titre === "vraisemblance" || titre === "gravite";
+  const nom = echapper((titre ? titre + ", " : "Réponse, ") + (caseVide(id) ? "case à compléter" : "champ " + id.replace("#", " numéro ")));
+  if (chiffre) return `<select class="champ" data-id="${echapper(id)}" aria-label="${nom}"><option value=""></option><option>1</option><option>2</option><option>3</option></select>`;
+  return `<textarea class="champ" rows="${multi ? 3 : 1}" ${multi ? "data-multi" : ""} data-id="${echapper(id)}" aria-label="${nom}"></textarea>`;
+}
+function avecChamps(texte, titre) {
+  return texte.split(/(TODO\([^)]*\))/).map(p => TODO.test(p) ? champ(TODO.exec(p)[1], titre) : p.trim() ? `<span>${enLigne(p)}</span>` : "").join("");
+}
+function tableau(lignes) {
+  const [tete, ...reste] = lignes;
+  return `<div class="defile"><table><thead><tr>${tete.map(c => `<th scope="col">${enLigne(c.replaceAll("_", " "))}</th>`).join("")}</tr></thead><tbody>${
+    reste.map(l => `<tr>${l.map((c, i) => `<td data-titre="${echapper((tete[i] || "").replaceAll("_", " ").replace(/[`*]/g, ""))}">${avecChamps(c, tete[i])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function enHtml(chemin, texte) {
+  if (type(chemin) === "csv") return tableau(lireCsv(texte));
+  if (!["md", "json"].includes(type(chemin))) return `<pre>${echapper(texte)}</pre>`;
+  if (type(chemin) === "json") return texte.split("\n").map(l => TODO.test(l) ? `<div class="phrase">${avecChamps(l)}</div>` : `<div><code>${echapper(l) || " "}</code></div>`).join("");
+  const l = texte.split("\n"); let h = "";
+  for (let i = 0; i < l.length; i++) {
+    const x = l[i]; let m;
+    if (!x.trim() || x.startsWith("Yaël Grosjean — ") || x.startsWith("Remplacez chaque TODO")) continue;
+    if (x.trimStart().startsWith("```")) { const code = [], marge = x.search(/\S/); while (++i < l.length && !l[i].trimStart().startsWith("```")) code.push(l[i].slice(marge)); h += code.length === 1 && isole(l, i - 1) ? champ(TODO.exec(code[0])[1], "", true) : `<pre>${echapper(code.join("\n"))}</pre>`; }
+    else if (m = /^(#{1,3}) (.*)/.exec(x)) h += TODO.test(x) ? `<h${m[1].length} class="phrase">${avecChamps(m[2])}</h${m[1].length}>` : `<h${m[1].length}>${enLigne(m[2])}</h${m[1].length}>`;
+    else if (x.startsWith("|")) {
+      const t = []; for (; i < l.length && l[i].startsWith("|"); i++) t.push(l[i].trim().slice(1, -1).split("|").map(c => c.trim()));
+      i--; h += tableau(t.filter((_, n) => n !== 1));
+    }
+    else if (isole(l, i)) h += champ(TODO.exec(x)[1], "", true);
+    else if (TODO.test(x)) h += `<div class="phrase">${avecChamps(x.replace(/^- /, "• "))}</div>`;
+    else if (m = /^(- |\d+\. )/.exec(x)) {
+      const b = m[1] === "- " ? "ul" : "ol", motif = b === "ul" ? /^- / : /^\d+\. /; h += b === "ol" ? `<ol start="${parseInt(x)}">` : "<ul>";
+      for (; i < l.length && motif.test(l[i]) && !TODO.test(l[i]); i++) h += `<li>${enLigne(l[i].replace(motif, ""))}</li>`;
+      i--; h += `</${b}>`;
+    }
+    else h += `<p>${enLigne(x)}</p>`;
+  }
+  return h;
+}
+
+// shortcut: score calculé seulement si le tableau a ces trois colonnes ; à sortir du code si un autre module a un calcul.
+function calculerScores(f) {
+  if (type(f.chemin) !== "csv") return;
+  const [tete, ...lignes] = lireCsv(f.modele), n = ["vraisemblance", "gravite", "score"].map(c => tete.indexOf(c));
+  if (n.includes(-1)) return;
+  for (const l of lignes) {
+    const [v, g, s] = n.map(i => (TODO.exec(l[i]) || [])[1]);
+    if (!v || !g || !s || !(f.sales.has(v) || f.sales.has(g))) continue;
+    f.valeurs[s] = f.valeurs[v] && f.valeurs[g] ? String(f.valeurs[v] * f.valeurs[g]) : null; f.sales.add(s);
+  }
+}
+
+function afficherDoc() {
+  const docs = [...tp.donnees, ...tp.rendus];
+  $("onglets-doc").innerHTML = docs.map((f, i) => `<button data-n="${i}" aria-current="${f === doc}">${echapper(f.chemin.split("/").pop())} <small>${f.valeurs ? "à remettre" : "à lire"}</small></button>`).join("");
+  const fixe = !doc.valeurs || Object.keys(doc.valeurs).length, texte = !doc.lisible ? null : fixe ? doc.modele || doc.texte : doc.contenu ?? doc.texte;
+  $("doc").innerHTML = texte === null
+    ? `<p>${!doc.lisible ? "Ce fichier s'ouvre avec son logiciel, pas dans cette page. Il se trouve dans votre dépôt :" : doc.code ? "Ce fichier n'est pas dans le dépôt au départ : les consignes disent d'où il vient. Il va ici :" : doc.valeurs ? "Vous produisez ce fichier pendant le TP : enregistrez-le dans votre dépôt sous le nom" : "Fichier à consulter dans votre dépôt :"} <code>${echapper(doc.chemin)}</code>.</p>`
+    : (doc.code ? `<p>Ce fichier se complète dans ${type(doc.chemin) === "ps1" ? "l'éditeur PowerShell" : git ? "votre éditeur de code" : D.travail === "codespace" ? "votre codespace" : "votre Codespace ou sur GitHub"}. La page montre la version ${git ? "enregistrée dans votre dossier" : "de départ"}.</p>` : "") + enHtml(doc.chemin, texte);
+  rafraichir();
+}
+
+function rafraichir() {
+  $("dossier").textContent = dossier ? "Dossier ouvert : " + dossier.name : "Ouvrir mon dossier";
+  $("dossier").className = dossier ? "ouvert" : "";
+  $("accueil").hidden = !!dossier;
+  const remplissable = doc.valeurs && Object.keys(doc.valeurs).length, bloque = !dossier || !!doc.probleme && !doc.sales.size;
+  for (const c of $("doc").querySelectorAll(".champ")) {
+    const id = c.dataset.id, v = doc.valeurs[id] ?? "";
+    c.disabled = bloque;
+    c.classList.toggle("active", !!etape && pourEtape(id, etape));
+    if (c.tagName === "SELECT" && v && ![...c.options].some(o => o.value === v)) c.add(new Option(v));
+    if (c !== document.activeElement && c.value !== v) c.value = v;
+  }
+  $("pied-doc").hidden = !doc.valeurs || doc.code && !git;
+  if (doc.valeurs) {
+    const n = vides(doc);
+    $("etat").textContent = !dossier ? "Ouvrez votre dossier pour remplir ce document."
+      : doc.probleme || (doc.sales.size ? "Enregistrement…" : (doc.enregistre ? "Enregistré dans votre dossier. " : "")
+        + (remplissable ? (n ? Object.keys(doc.valeurs).every(caseVide) ? "Rien n'est encore saisi." : `Champs à remplir : ${n}.` : "Tous les champs sont traités.") : doc.code && n ? `TODO restants dans ce fichier : ${n}.` : "Ce fichier est dans votre dossier."));
+    $("vider").hidden = bloque || !n || !remplissable || !tp.vidable;
+  }
+  const obligatoires = tp.etapes.filter(e => !e.bonus), faites = obligatoires.filter(e => memoire.faites[e.id]).length;
+  $("avancement").textContent = `Étapes terminées : ${faites} sur ${obligatoires.length}`;
+  $("barre").style.width = 100 * faites / obligatoires.length + "%";
+  const reste = tp.rendus.filter(f => (git || !f.code) && (f.probleme || f.sales.size || vides(f)));
+  $("manque").textContent = !dossier ? "Ouvrez votre dossier pour voir ce qu'il reste à remplir."
+    : reste.length ? "À terminer ou à vérifier : " + reste.map(f => f.chemin).join(", ") + "." : "Tous vos fichiers sont prêts.";
+  const cd = D.verifier?.dossier ? `cd ${D.verifier.dossier}\n` : "";
+  $("commandes").textContent = `${cd}git add .\ngit commit -m "${tp.etapes.find(e => e.id === etape)?.commit || tp.id}"\ngit push`;
+  $("controler").textContent = tp.controler ? "Vérifiez : " + tp.controler : "";
+  const envoi = tp.rendus.filter(f => !f.code && (f.texte === null ? f.contenu != null : Object.values(f.valeurs).some(v => v !== null)));
+  $("a-envoyer").innerHTML = envoi.map(f => `<li><code>${echapper(f.chemin)}</code></li>`).join("") || "<li>Aucun fichier rempli pour l'instant.</li>";
+  $("dossier-tp").textContent = tp.id;
+  $("verifier").hidden = !D.verifier;
+  if (D.verifier) {
+    const res = tp.resultat, bons = res ? res.points.filter(p => p.ok).length : 0;
+    $("commande-verif").textContent = `${cd}${D.verifier.commande} ${tp.id.slice(2)}`;
+    $("resultat").innerHTML = !tp.controle ? "" : res ? `<p><b>${bons} OK sur ${res.points.length}</b> <span class="duree">${echapper(res.titre)}</span></p>` + points(res.points)
+      : `<p>${dossier ? "Aucun résultat pour l'instant." : "Ouvrez votre dossier pour voir le résultat ici."}</p>`;
+  }
+}
+
+const points = liste => `<ul class="points">${liste.map(p => `<li class="${p.ok ? "ok" : "revoir"}"><b>${p.ok ? "OK" : "À REVOIR"}</b> ${echapper(p.etape)} · ${echapper(p.texte)}</li>`).join("")}</ul>`;
+
+/* ---------- étapes ---------- */
+const terminee = t => t.etapes.every(e => e.bonus || memoire.faites[e.id]);
+function suivreEtape() {
+  const e = tp.etapes.find(x => x.id === etape), cible = e && documentDe(e, [...tp.donnees, ...tp.rendus]);
+  if (cible && cible !== doc) { doc = cible; afficherDoc(); } else rafraichir();
+  // sur une seule colonne, descendre au champ cacherait la consigne
+  if (matchMedia("(min-width: 1001px)").matches) for (const x of [$("etapes").querySelector(".courante"), $("doc").querySelector(".champ.active")]) x?.scrollIntoView({ block: "nearest" });
+}
+function afficherEtapes() {
+  const actif = document.activeElement, focus = $("etapes").contains(actif) && (etape || actif.dataset.etape);
+  const carte = e => {
+    const vus = (tp.resultat ? tp.resultat.points : []).filter(p => p.etape === e.id), ouverte = e.id === etape, faite = !!memoire.faites[e.id];
+    return `<div class="etape ${ouverte ? "courante" : ""} ${faite ? "faite" : ""}">
+      <button data-etape="${e.id}" aria-expanded="${ouverte}"><span class="puce">${faite ? "✓" : e.id}</span><b>${enLigne(e.titre)}</b>${vus.some(p => !p.ok) ? '<span class="drapeau">À revoir</span>' : ""}</button>
+      <div class="corps" ${ouverte ? "" : "hidden"}><ol>${e.consigne.map(c => `<li>${enLigne(c)}</li>`).join("")}</ol>
+      ${(e.indice || "").split("\n").filter(Boolean).map((t, i, l) => `<details><summary>Je bloque : voir l'indice${l.length > 1 ? " " + (i + 1) : ""}</summary>${enLigne(t)}</details>`).join("")}
+      ${e.voir ? `<div class="voir"><b>Vous devez voir</b>${enLigne(e.voir)}</div>` : ""}
+      ${vus.length ? points(vus) : ""}
+      <label class="fait"><input type="checkbox" data-faite="${e.id}" ${faite ? "checked" : ""}>J'ai terminé</label></div></div>`;
+  };
+  $("etapes").innerHTML = tp.etapes.filter(e => !e.bonus).map(carte).join("")
+    + (tp.etapes.some(e => e.bonus) ? "<h3>Pour aller plus loin</h3>" + tp.etapes.filter(e => e.bonus).map(carte).join("") : "");
+  if (focus) $("etapes").querySelector(`[data-etape="${focus}"]`)?.focus({ preventScroll: true });
+  for (const b of $("onglets-tp").children) {
+    const t = D.tps.find(x => x.id === b.dataset.tp);
+    b.textContent = t.id + (terminee(t) ? " ✓" : ""); b.setAttribute("aria-current", t === tp);
+  }
+}
+function afficherTp() {
+  if (!tp.etapes.some(e => e.id === etape)) etape = (tp.etapes.find(e => !memoire.faites[e.id]) || tp.etapes[0]).id;
+  if (![...tp.donnees, ...tp.rendus].includes(doc)) doc = documentDe(tp.etapes.find(e => e.id === etape), [...tp.donnees, ...tp.rendus]) || tp.donnees[0] || tp.rendus[0];
+  const notes = (tp === D.tps[0] ? `<div class="avant"><b>À faire en premier</b><p>Donnez le lien de votre dépôt public au formateur avec <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwUEf-WUC0jZeu_ZUeIJf6G3VKmNRUmF8S1NQZdPnoPDcTdA/viewform" target="_blank" rel="noopener">le formulaire de rendu</a>. Une seule fois pour tout le module.</p></div>` : "")
+    + (tp.avant.length ? `<div class="avant"><b>Avant de commencer</b><ul>${tp.avant.map(a => `<li>${enLigne(a)}</li>`).join("")}</ul></div>` : "");
+  $("intro").innerHTML = `<div><h1>${tp.id} · ${enLigne(tp.titre)}</h1><p class="duree">${tp.duree} min${tp.debrief ? ", débrief compris" : ""}</p><p>${enLigne(tp.cas)}</p></div>` + (notes && `<div>${notes}</div>`);
+  afficherEtapes(); afficherDoc();
+  const nav = $("onglets-tp"), b = nav.querySelector("[aria-current=true]");
+  nav.scrollLeft = b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2;   // l'onglet choisi reste visible sur un écran étroit
+}
+
+/* ---------- actions ---------- */
+$("onglets-tp").onclick = e => { const b = e.target.closest("button"); if (!b) return; tp = D.tps.find(t => t.id === b.dataset.tp); memoire.tp = tp.id; retenir(); afficherTp(); document.querySelector(".colonne").scrollTop = 0; };
+$("onglets-doc").onclick = e => { const b = e.target.closest("button"); if (!b) return; doc = [...tp.donnees, ...tp.rendus][b.dataset.n]; afficherDoc(); };
+$("etapes").onclick = e => { const b = e.target.closest("button"); if (!b) return; etape = etape === b.dataset.etape ? null : b.dataset.etape; afficherEtapes(); suivreEtape(); };
+$("etapes").onchange = e => {
+  const id = e.target.dataset.faite; if (!id) return;
+  memoire.faites[id] = e.target.checked; retenir();
+  if (e.target.checked) { const suite = tp.etapes[tp.etapes.findIndex(x => x.id === id) + 1]; if (suite) etape = suite.id; }
+  afficherEtapes(); suivreEtape();
+};
+$("doc").onkeydown = e => { if (e.key === "Enter" && e.target.tagName === "TEXTAREA" && !("multi" in e.target.dataset)) e.preventDefault(); };
+$("doc").oninput = e => {
+  const id = e.target.dataset.id; if (!id) return;
+  const f = doc;
+  f.valeurs[id] = ("multi" in e.target.dataset ? e.target.value : e.target.value.replace(/\s*\n\s*/g, " ")).trim() || null; f.sales.add(id);
+  calculerScores(f); rafraichir();
+  clearTimeout(f.minuteur); f.minuteur = setTimeout(() => enregistrer(f), 600);
+};
+$("doc").addEventListener("focusout", e => { if (e.target.dataset.id) { enregistrer(doc); } });
+$("vider").onclick = () => {
+  if (!confirm("Les champs que vous n'avez pas remplis seront enregistrés vides. Continuer ?")) return;
+  for (const id in doc.valeurs) if (doc.valeurs[id] === null && !facultatif(id) && !caseVide(id)) { doc.valeurs[id] = ""; doc.sales.add(id); }
+  enregistrer(doc);
+};
+for (const b of document.querySelectorAll("[data-copier]")) b.onclick = async () => {
+  const cible = $(b.dataset.copier), nom = b.textContent;
+  try { await navigator.clipboard.writeText(cible.textContent); b.textContent = "Copié"; }
+  catch { getSelection().selectAllChildren(cible); b.textContent = "Sélectionné : faites Ctrl+C"; }
+  b.disabled = true; setTimeout(() => { b.textContent = nom; b.disabled = false; }, 2000);
+};
+$("ouvrir").onclick = $("autre").onclick = $("dossier").onclick = () => ouvrir();
+// Au retour sur la page, on relit les fichiers : ils ont pu changer dans un éditeur, après verifier.ps1 ou après un « git pull »
+addEventListener("focus", async () => {
+  if (!dossier) return;
+  const t = tp;
+  for (const f of t.rendus) await charger(f);
+  for (const f of rendus) if (f.sales.size) enregistrer(f);   // nouvel essai après un enregistrement impossible
+  if (D.verifier?.machine) await chargerControle(t);
+  if (t !== tp) return;
+  afficherEtapes();
+  if (doc.valeurs && !Object.keys(doc.valeurs).length) afficherDoc(); else rafraichir();
+});
+addEventListener("beforeunload", e => { if (rendus.some(f => f.sales.size)) e.preventDefault(); });
+
+$("titre-module").textContent = document.title = "Guide des TP · " + D.titre;
+if (!git) $("accueil-texte").textContent = "Votre dépôt est celui que vous avez créé avec « Use this template », pas le dépôt modèle du formateur. Sur sa page GitHub, cliquez sur « Code », puis « Download ZIP », et extrayez le fichier. Choisissez ici le dossier extrait qui contient TP1. Le navigateur vous demande l'autorisation de le modifier : acceptez. Vos réponses s'enregistrent alors directement dans vos fichiers.";
+if (D.travail === "github") {
+  $("par-github").hidden = false; $("par-git").hidden = $("commandes").hidden = document.querySelector('[data-copier="commandes"]').hidden = true;
+}
+if (D.travail === "codespace") {
+  document.querySelector("#rendre h2").textContent = "Finir le TP"; $("relire").hidden = true;
+  $("par-git").textContent = "Vos TP ne sont pas notés : seul le lien de votre dépôt est demandé. Vos réponses restent dans le dossier de votre PC. Votre code est dans le codespace : enregistrez-le avec ces commandes, dans son terminal.";
+}
+if (D.verifier?.machine) {
+  $("ou-verifier").textContent = `Sur ${D.verifier.machine}, ouvrez PowerShell en administrateur, lancez la vérification, puis revenez sur cette page : le résultat s'affiche ici.`;
+  $("accueil-texte").textContent = `Sur ${D.verifier.machine}, choisissez le dossier ${D.verifier.dossier}. Le navigateur vous demande l'autorisation de le modifier : acceptez. Vos réponses s'enregistrent alors directement dans vos fichiers.`;
+  $("ou-taper").textContent = "Vérifiez d'abord votre TP, puis tapez ces commandes dans PowerShell.";
+}
+if (!window.showDirectoryPicker) {
+  $("accueil-texte").textContent = "Ce navigateur ne peut pas écrire dans un dossier. Ouvrez cette page avec Edge ou Chrome, sur un ordinateur.";
+  $("ouvrir").hidden = $("dossier").hidden = true;
+}
+$("onglets-tp").innerHTML = D.tps.map(t => `<button data-tp="${t.id}"></button>`).join("");
+afficherTp();
+if (window.showDirectoryPicker) proposerRetenu();
+</script>
+</body>
+</html>

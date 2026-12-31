@@ -8,7 +8,7 @@ Support : Yaël Grosjean — yael.grosjean@protonmail.com
 
 1. Cliquez sur « Use this template », créez votre dépôt public et donnez tout de suite son lien au formateur avec le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfwUEf-WUC0jZeu_ZUeIJf6G3VKmNRUmF8S1NQZdPnoPDcTdA/viewform). Ouvrez-le ensuite dans un codespace.
 2. Le codespace installe Docker, Podman, kubectl et k3d. Attendez la fin de la création.
-3. Un dossier par demi-journée : `TP1` à `TP4`. Les énoncés sont dans `TP.md`. À la racine : `cheatsheet.pdf` (la fiche de référence) et `support-cours.pdf` (le support du cours).
+3. Un dossier par TP : `TP1` à `TP4`. Les énoncés sont dans `TP.md`. À la racine : `cheatsheet.pdf` (la fiche de référence) et `support-cours.pdf` (le support du cours).
 4. Dans chaque dossier, `rendu.md` sert à noter vos résultats : remplacez chaque `TODO(...)`. Les TP ne sont pas notés.
 5. Pour comparer, la solution est plus bas dans ce fichier. Faites un commit à la fin de chaque étape.
 6. Pour être guidé : « Code », onglet « Local », « Download ZIP », extrayez le fichier sur votre PC, puis ouvrez `guide-tp.html` avec Edge ou Chrome. La page montre les étapes et garde vos réponses dans ce dossier. Votre code reste dans le codespace.
@@ -166,7 +166,7 @@ spec:
     spec:
       containers:
         - name: suivi-lots
-          image: yaeltechexperts/suivi-lots:1.1.0
+          image: <votre-compte>/suivi-lots:1.1.0
           ports:
             - containerPort: 8080
           envFrom:                   # chaque ligne du ConfigMap devient une variable
@@ -234,6 +234,7 @@ Commandes :
 ```
 k3d cluster delete lots
 k3d cluster create lots -p "8081:80@loadbalancer"
+# votre image dans deployment.yaml, puis :
 kubectl apply -f TP3/k8s/namespace.yaml
 kubectl apply -f TP3/k8s/deployment.yaml -f TP3/k8s/service.yaml
 kubectl apply -f TP3/k8s/ingress.yaml
@@ -272,7 +273,7 @@ spec:
             claimName: suivi-lots-donnees
       containers:
         - name: suivi-lots
-          image: yaeltechexperts/suivi-lots:1.1.0
+          image: <votre-compte>/suivi-lots:1.1.0
           ports:
             - containerPort: 8080
           volumeMounts:

@@ -20,7 +20,7 @@ spec:
             claimName: suivi-lots-donnees
       containers:
         - name: suivi-lots
-          image: yaeltechexperts/suivi-lots:1.1.0
+          image: suivi-lots:1.1.0   # remplacée par l'image du commit (kubectl set image)
           ports:
             - containerPort: 8080
           volumeMounts:

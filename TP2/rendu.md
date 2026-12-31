@@ -2,7 +2,14 @@
 
 Remplacez chaque TODO par ce que vous avez obtenu. Gardez les titres tels quels. Le TP n'est pas noté : comparez ensuite avec la solution du README.
 
-Image de secours, pour qui n'a pas terminé le TP1 : `yaeltechexperts/suivi-lots:1.1.0` (à écrire à la place de votre image dans le Deployment).
+Image de secours, pour qui n'a pas publié la sienne au TP1. Une fois le cluster créé, lancez :
+
+```
+docker build -t suivi-lots:1.1.0 -f TP1/Dockerfile.un-etage TP1
+k3d image import suivi-lots:1.1.0 -c lots
+```
+
+Dans le Deployment, l'image est alors `suivi-lots:1.1.0`, sans nom de compte. La réponse de `/health` donne la version écrite dans TP1/app/main.py.
 
 ## Créer le cluster
 

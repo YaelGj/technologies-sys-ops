@@ -2,11 +2,11 @@
 
 Support : Yaël Grosjean — yael.grosjean@protonmail.com
 
-Un TP par demi-journée. Les `<votre-compte>` sont votre compte Docker Hub. Les durées sont des repères.
+Les `<votre-compte>` sont votre compte Docker Hub. Les durées sont des repères.
 
 ## TP1 — Une image versionnée
 
-J1 matin, 85 min + 10 min de débrief
+85 min + 10 min de débrief
 
 Léo a lancé une image latest construite sur son poste. Vous construisez l'image de suivi-lots proprement, vous la publiez avec un numéro de version et vous la lancez avec Podman.
 
@@ -81,7 +81,7 @@ Pour ceux qui ont fini. Les réponses vont dans la section « Bonus » de rendu.
 
 ## TP2 — L'application sur un cluster
 
-J1 après-midi, 115 min + 10 min de débrief
+115 min + 10 min de débrief
 
 Karim veut que l'application se relance seule. Vous déployez votre image suivi-lots:1.1.0 sur un cluster Kubernetes, dans le Namespace logistique.
 
@@ -107,7 +107,7 @@ Vous devez voir : logistique dans la liste des Namespaces
 
 ### TP2.3 Écrire le Deployment
 
-1. Complétez les TODO de TP2/k8s/deployment.yaml : 2 répliques, votre image `<votre-compte>/suivi-lots:1.1.0`, le label du Pod, le port 8080, les deux sondes sur /health. Laissez le TODO envFrom : il sert à l'étape 7. Pas d'image publiée ? Prenez l'image de secours donnée dans TP2/rendu.md.
+1. Complétez les TODO de TP2/k8s/deployment.yaml : 2 répliques, votre image `<votre-compte>/suivi-lots:1.1.0`, le label du Pod, le port 8080, les deux sondes sur /health. Laissez le TODO envFrom : il sert à l'étape 7. Pas d'image publiée ? Construisez l'image de secours : les commandes sont dans TP2/rendu.md.
 2. Appliquez-le avec `kubectl apply -f TP2/k8s/deployment.yaml`.
 3. Suivez les Pods : `kubectl get pods -n logistique`.
 
@@ -121,7 +121,7 @@ Vous devez voir : 2 Pods Running, tous deux prêts (1/1)
 2. Dans un terminal : `kubectl port-forward service/suivi-lots 8080:8080 -n logistique`. Le port 8080 est déjà pris ? Supprimez le conteneur du TP1 : `sudo podman rm -f lots`.
 3. Dans un second terminal : `curl localhost:8080/health`.
 
-Indice : La slide « Le Service et ses ports » dit lequel écrire où.
+Indice : La slide « Le Service et ses ports » dit quel port écrire dans quel champ.
 
 Vous devez voir : la réponse de l'application, avec la version 1.1.0
 
@@ -143,7 +143,7 @@ Vous devez voir : 2 Pods, dont un tout jeune (colonne AGE) ; dans son journal, l
 4. Revenez en arrière : `kubectl rollout undo deployment/suivi-lots -n logistique`, puis `kubectl rollout history deployment/suivi-lots -n logistique`.
 5. Remettez `1.1.0` dans deployment.yaml, pour que le fichier dise ce qui tourne.
 
-Indice : Les slides « Mettre à jour et revenir en arrière » et « Mettre à jour et revenir en arrière » montrent les commandes.
+Indice : La slide « Mettre à jour et revenir en arrière » montre les commandes.
 
 Vous devez voir : un Pod en ImagePullBackOff et les deux anciens toujours Running. Dans les événements, le tag 1.9.9 introuvable. Après undo, rollout history affiche deux lignes
 
@@ -174,7 +174,7 @@ Pour ceux qui ont fini. Les réponses vont dans la section « Bonus » de rendu.
 
 ## TP3 — Ingress et volume
 
-J2 matin, 93 min + 10 min de débrief
+93 min + 10 min de débrief
 
 Les scanners de Karim doivent joindre l'application par une adresse stable, et les scans doivent survivre à un redémarrage.
 
@@ -184,7 +184,8 @@ Fichiers du TP : TP3/k8s/namespace.yaml, TP3/k8s/deployment.yaml, TP3/k8s/servic
 
 1. Supprimez d'abord le cluster du TP2 : `k3d cluster delete lots`.
 2. Créez le nouveau cluster avec la commande de TP3/rendu.md : elle ouvre le port 8081 du codespace vers Traefik.
-3. Appliquez le Namespace, le Deployment et le Service fournis, fichier par fichier. Le Deployment fourni utilise l'image de secours en 1.1.0 indiquée dans TP3/rendu.md.
+3. Dans TP3/k8s/deployment.yaml, complétez le TODO de l'image : la vôtre, `<votre-compte>/suivi-lots:1.1.0`. Pas d'image publiée ? Construisez l'image de secours et importez-la dans ce nouveau cluster : les commandes sont dans TP3/rendu.md.
+4. Appliquez le Namespace, le Deployment et le Service, fichier par fichier.
 
 Indice : Un `apply` sur tout le dossier échouerait : ingress.yaml et pvc.yaml ont encore des TODO.
 
@@ -215,7 +216,7 @@ Vous devez voir : curl localhost:8081/scans renvoie une liste vide : []
 2. Dans TP3/k8s/deployment.yaml, ajoutez `volumes` et `volumeMounts` pour monter le volume sur /data, puis appliquez-le.
 3. Attendez la fin du déploiement : `kubectl rollout status deployment/suivi-lots -n logistique`. Relancez `kubectl get pvc -n logistique`.
 
-Indice : Les slides « Écrire le PVC et monter le volume » et « Écrire le PVC et monter le volume » montrent les blocs.
+Indice : La slide « Écrire le PVC et monter le volume » montre les blocs.
 
 Vous devez voir : Pending avant l'apply du Deployment (c'est normal), puis Bound
 
@@ -244,7 +245,7 @@ Pour ceux qui ont fini. Les réponses vont dans la section « Bonus » de rendu.
 
 ## TP4 — Le pipeline
 
-J2 après-midi, 120 min + 10 min de débrief
+120 min + 10 min de débrief
 
 Thomas interdit tout déploiement depuis un poste. Chaque push sur main doit construire l'image, la publier, la déployer et vérifier qu'elle répond.
 
